@@ -25,8 +25,12 @@ public class NewServet extends HttpServlet {
 
 	    MemberDAO dao = new MemberDAO();
 	    dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
+	    // 登録完了後、一覧表示へ遷移
+	    request.setAttribute("Message", "新規登録されました");
+	    request.getRequestDispatcher("ListServlet").forward(request, response);
+	    
 	    //登録完了後に一覧表示へ遷移
-	    response.sendRedirect("ListServlet？messag=登録完了");
+	    //response.sendRedirect("ListServlet？messag=登録完了");
 	  }
 	}
 

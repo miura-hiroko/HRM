@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ page import="java.util.List" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -18,6 +19,7 @@
   電話番号：<input type="text" name="phone"><br>
   <input type="submit" value="登録">
 </form>
-
+<form action="${pageContext.request.contextPath}/menu.jsp" method="get">
+<input type=submit value=メニューに戻る></form>
 </body>
 </html>

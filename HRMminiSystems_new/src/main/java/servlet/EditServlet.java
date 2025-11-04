@@ -80,12 +80,12 @@ private void handleRetire(HttpServletRequest request, HttpServletResponse respon
 	    //response.sendRedirect("edit.jsp");
 	  }
 
-    //入社一覧？？
+// 入社社員新規登録画面へ
 private void handleNew(HttpServletRequest request, HttpServletResponse response)
 	      throws ServletException, IOException {
-	    // 新規登録画面へ遷移（または登録処理）
 	    response.sendRedirect("new.jsp");
 	  }
+
 	//新規登録
 private void handleRegister(HttpServletRequest request, HttpServletResponse response)
 	      throws ServletException, IOException {
@@ -103,7 +103,9 @@ private void handleRegister(HttpServletRequest request, HttpServletResponse resp
 	    dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
 
 	    // 登録完了後、一覧表示へ遷移
-	    response.sendRedirect("ListServlet");
+	    request.setAttribute("Message", "新規登録されました");
+	    request.getRequestDispatcher("JoinerListServlet").forward(request, response);
+	    //response.sendRedirect(request.getContextPath()+"/ListServlet");
 	}
 	}
 

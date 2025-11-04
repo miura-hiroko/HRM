@@ -17,10 +17,13 @@ public class RetiredListServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		MemberDAO dao = new MemberDAO();
         List<Member> retiredList = dao.findRetiredMembers();
+        
+        String message = request.getParameter("message");
+        if(message !=null && !message.isEmpty()) {
+        	request.setAttribute(message, message);
+        }
 
         request.setAttribute("retiredList", retiredList);
         request.getRequestDispatcher("retiredList.jsp").forward(request, response);
     }
 }
-	
-	

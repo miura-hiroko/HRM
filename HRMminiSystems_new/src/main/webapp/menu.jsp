@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<%@ page import="bean.User" %>
+	pageEncoding="UTF-8"%>
+<%@ page import="bean.User"%>
 
 <!DOCTYPE html>
 <html>
@@ -9,28 +9,55 @@
 <title>メニュー画面</title>
 </head>
 <body>
-<% 
-User user = (User) session.getAttribute("user"); 
-%>
+	<%
+	User user = (User) session.getAttribute("user");
 
-<h2>ようこそ、<%= user.getUsername() %> さん！</h2>
-<%
-String role = (String) session.getAttribute("role");
-  if (role != null) {
-%>
-  <form action="ListServlet" method="get"><button>一覧表示</button></form>
-  <form action="RetiredListServlet" method="get"><button>退職者一覧</button></form>
-  <form action="ActiveListServlet" method="get"><button>入社者一覧</button></form> 
-<%
- if ("admin".equals(role)) {
-%>
-<h3>管理者権限</h3>
-  <form action="edit.jsp"><button>変更</button>（新規・編集・退職）</form>
-  
-  <% 
-    }
-  }
-  %> 
+	if (user == null) {
+		response.sendRedirect("login.jsp");
+		return;
+	}
+	%>
+
+	<h2>
+		ようこそ、<%=user.getUsername()%>さん！
+	</h2>
+	<%
+	String role = (String) session.getAttribute("role");
+	if (role != null) {
+	%>
+	<form action="${pageContext.request.contextPath}/ListServlet"
+		method="get">
+		<input type="hidden" name="message" value="ログイン成功">
+		<button>一覧表示</button>
+	</form>
+	<form action="${pageContext.request.contextPath}/RetiredListServlet"
+		method="get">
+		<input type="hidden" name="message" value="ログイン成功">
+		<button>退職者一覧</button>
+	</form>
+	<form action="${pageContext.request.contextPath}/JoinerListServlet"
+		method="get">
+		<input type="hidden" name="message" value="ログイン成功">
+		<button>新入社員一覧</button>
+		<input type="date" name="date">：指定日付以降表示
+	</form>
+	<form action="${pageContext.request.contextPath}/ActiveListServlet"
+		method="get">
+		<input type="hidden" name="message" value="ログイン成功">
+		<button>在職者一覧</button>
+	</form>
+
+	<%
+	if ("admin".equals(role)) {
+	%>
+	<h3>管理者権限</h3>
+	<form action="edit.jsp">
+		<button>変更</button>(新規・編集・退職）
+	</form>
+	<%
+	}
+	}
+	%>
 
 </body>
 </html>

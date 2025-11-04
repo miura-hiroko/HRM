@@ -18,7 +18,7 @@ public class ListServlet extends HttpServlet {
 	        List<Member> memberList = dao.findAll();
 	        
 	        String message = request.getParameter("message");
-	        if(message !=null) {
+	        if(message !=null && !message.isEmpty()) {
 	        	request.setAttribute(message, message);
 	        }
 	        request.setAttribute("memberList", memberList);

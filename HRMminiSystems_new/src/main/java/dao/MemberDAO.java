@@ -21,22 +21,14 @@ public class MemberDAO {
 		String sql = "SELECT * FROM members WHERE CAST(employee_id AS CHAR) LIKE ? OR name LIKE ?";
 
 		try (Connection conn = ConnectionProvider.getConnection();
-				PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			PreparedStatement pstmt = conn.prepareStatement(sql)) {
 			pstmt.setString(1, "%" + keyword + "%");
 			pstmt.setString(2, "%" + keyword + "%");
 			ResultSet rs = pstmt.executeQuery();
 
 			if (rs.next()) {
-				member = new Member();
-				member.setId(rs.getInt("id"));
-				member.setEmployeeId(rs.getInt("employee_id"));
-				member.setName(rs.getString("name"));
-				member.setDepartment(rs.getString("department"));
-				member.setHireDate(rs.getDate("hire_date"));
-				member.setRetireDate(rs.getDate("retire_date"));
-				member.setAddress(rs.getString("address"));
-				member.setEmail(rs.getString("email"));
-				member.setPhone(rs.getString("phone"));
+				 member = mapResultSetToMember(rs);
+		
 			}
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
@@ -51,12 +43,12 @@ public class MemberDAO {
 		String sql = "UPDATE members SET name = ?, department = ?, address = ? WHERE id = ?";
 
 		try (Connection conn = ConnectionProvider.getConnection();
-				PreparedStatement stmt = conn.prepareStatement(sql)) {
-			stmt.setString(1, name);
-			stmt.setString(2, department);
-			stmt.setString(3, address);
-			stmt.setInt(4, id);
-			stmt.executeUpdate();
+				PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, name);
+			pstmt.setString(2, department);
+			pstmt.setString(3, address);
+			pstmt.setInt(4, id);
+			pstmt.executeUpdate();
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		} catch (SQLException e) {
@@ -90,17 +82,7 @@ public class MemberDAO {
 				ResultSet rs = stmt.executeQuery()) {
 
 			while (rs.next()) {
-				Member m = new Member();
-				m.setId(rs.getInt("id"));
-				m.setEmployeeId(rs.getInt("employee_id"));
-				m.setName(rs.getString("name"));
-				m.setDepartment(rs.getString("department"));
-				m.setHireDate(rs.getDate("hire_date"));
-				m.setRetireDate(rs.getDate("retire_date"));
-				m.setAddress(rs.getString("address"));
-				m.setEmail(rs.getString("email"));
-				m.setPhone(rs.getString("phone"));
-				list.add(m);
+				list.add(mapResultSetToMember(rs));
 			}
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
@@ -116,14 +98,12 @@ public class MemberDAO {
 		String sql = "SELECT * FROM members WHERE department = ?";
 
 		try (Connection conn = ConnectionProvider.getConnection();
-				PreparedStatement stmt = conn.prepareStatement(sql)) {
-			stmt.setString(1, dept);
-			ResultSet rs = stmt.executeQuery();
+				PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			pstmt.setString(1, dept);
+			ResultSet rs = pstmt.executeQuery();
 
 			while (rs.next()) {
-				Member m = new Member();
-				// 各フィールドをセット（省略可）
-				list.add(m);
+				list.add(mapResultSetToMember(rs));
 			}
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
@@ -133,7 +113,7 @@ public class MemberDAO {
 		return list;
 	}
 
-	//退職してない社員だけ取得
+	//退職してない社員だけ取得　在職者一覧
 	public List<Member> findActiveMembers() {
 		List<Member> list = new ArrayList<>();
 		String sql = "SELECT * FROM members WHERE retire_date IS NULL ORDER BY hire_date DESC";
@@ -143,20 +123,8 @@ public class MemberDAO {
 				ResultSet rs = pstmt.executeQuery()) {
 
 			while (rs.next()) {
-				Member m = new Member();
-				// 各フィールドをセット
-				 m.setId(rs.getInt("id"));
-		            m.setEmployeeId(rs.getInt("employee_id"));
-		            m.setName(rs.getString("name"));
-		            m.setDepartment(rs.getString("department"));
-		            m.setHireDate(rs.getDate("hire_date"));
-		            m.setRetireDate(rs.getDate("retire_date"));
-		            m.setAddress(rs.getString("address"));
-		            m.setEmail(rs.getString("email"));
-		            m.setPhone(rs.getString("phone"));
-		            list.add(m);
-
-				list.add(m);
+				 list.add(mapResultSetToMember(rs));
+		
 			}
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
@@ -172,22 +140,14 @@ public class MemberDAO {
 		String sql = "SELECT * FROM members WHERE retire_date IS NOT NULL ORDER BY retire_date DESC";
 
 		try (Connection conn = ConnectionProvider.getConnection();
-				PreparedStatement stmt = conn.prepareStatement(sql);
-				ResultSet rs = stmt.executeQuery()) {
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+				ResultSet rs = pstmt.executeQuery()) {
 
 			while (rs.next()) {
-				Member m = new Member();
-				m.setId(rs.getInt("id"));
-				m.setEmployeeId(rs.getInt("employee_id"));
-				m.setName(rs.getString("name"));
-				m.setDepartment(rs.getString("department"));
-				m.setHireDate(rs.getDate("hire_date"));
-				m.setRetireDate(rs.getDate("retire_date"));
-				m.setAddress(rs.getString("address"));
-				m.setEmail(rs.getString("email"));
-				m.setPhone(rs.getString("phone"));
-				list.add(m);
+				list.add(mapResultSetToMember(rs));
 			}
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -201,19 +161,53 @@ public class MemberDAO {
 				"VALUES (?, ?, ?, ?, ?, ?, ?)";
 
 		try (Connection conn = ConnectionProvider.getConnection();
-				PreparedStatement stmt = conn.prepareStatement(sql)) {
+				PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-			stmt.setInt(1, employeeId);
-			stmt.setString(2, name);
-			stmt.setString(3, department);
-			stmt.setString(4, hireDate);
-			stmt.setString(5, address);
-			stmt.setString(6, email);
-			stmt.setString(7, phone);
+			pstmt.setInt(1, employeeId);
+			pstmt.setString(2, name);
+			pstmt.setString(3, department);
+			pstmt.setString(4, hireDate);
+			pstmt.setString(5, address);
+			pstmt.setString(6, email);
+			pstmt.setString(7, phone);
 
-			stmt.executeUpdate();
+			pstmt.executeUpdate();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
+	 // 共通：ResultSetをMemberに変換
+    private Member mapResultSetToMember(ResultSet rs) throws SQLException {
+        Member m = new Member();
+        m.setId(rs.getInt("id"));
+        m.setEmployeeId(rs.getInt("employee_id"));
+        m.setName(rs.getString("name"));
+        m.setDepartment(rs.getString("department"));
+        m.setHireDate(rs.getDate("hire_date"));
+        m.setRetireDate(rs.getDate("retire_date"));
+        m.setAddress(rs.getString("address"));
+        m.setEmail(rs.getString("email"));
+        m.setPhone(rs.getString("phone"));
+        return m;
+    }
+    //新入社員リスト日付指定～以降
+    public List<Member> findJoinersAfter(String date) {
+        List<Member> list = new ArrayList<>();
+        String sql = "SELECT * FROM members WHERE hire_date >= ? ORDER BY hire_date DESC";
+
+        try (Connection conn = ConnectionProvider.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, date); // 例: "2025-10-01"
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                list.add(mapResultSetToMember(rs));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
 }

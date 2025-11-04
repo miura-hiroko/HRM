@@ -57,5 +57,7 @@
 %>
 </table>
 
+<form action="${pageContext.request.contextPath}/menu.jsp" method="post">
+<input type=submit value=メニューに戻る></form>
 </body>
 </html>

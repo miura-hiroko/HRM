@@ -1,13 +1,18 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ page import="java.util.List" %>
+<%@ page import="bean.Member" %>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>入社者一覧</title>
+<title>在職者一覧</title>
 </head>
 <body>
-<h2>入社者一覧</h2>
+<% if (request.getAttribute("message") != null) { %>
+  <p style="color:green;"><%= request.getAttribute("message") %></p>
+<% } %>
+<h2>在職者一覧</h2>
 
 <table border="1">
   <tr>
@@ -40,11 +45,13 @@
     }
   } else {
 %>
-  <tr><td colspan="8">入社者データがありません</td></tr>
+  <tr><td colspan="8">在職者データがありません</td></tr>
 <%
   }
 %>
 </table>
+<form action="${pageContext.request.contextPath}/menu.jsp" method="post">
+<input type=submit value=メニューに戻る></form>
 
 </body>
 </html>
