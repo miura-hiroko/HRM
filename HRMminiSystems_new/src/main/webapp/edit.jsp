@@ -1,0 +1,56 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ page import="dao.MemberDAO, bean.Member" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>変更画面：管理者</title>
+</head>
+<body>
+
+<%
+  String role = (String) session.getAttribute("role");
+  if (!"admin".equals(role)) {
+    response.sendRedirect("menu.jsp");
+    return;
+  }
+%>
+
+<h2>社員情報の管理</h2>
+
+<form action="EditServlet?action=new" method="post">
+  <button>新規登録</button>
+</form>
+
+<form action="EditServlet?action=search" method="post">
+  社員IDまたは名前：<input type="text" name="keyword">
+  <input type="submit" value="検索">
+</form>
+
+<%-- 検索結果がある場合 --%>
+<% if (request.getAttribute("member") != null) {
+     Member m = (Member) request.getAttribute("member");
+%>
+<%-- 更新処理フォーム --%>
+  <form action="EditServlet?action=update" method="post">
+    <input type="hidden" name="id" value="<%= m.getId() %>">
+    名前：<input type="text" name="name" value="<%= m.getName() %>"><br>
+    部署：<input type="text" name="department" value="<%= m.getDepartment() %>"><br>
+    住所：<input type="text" name="address" value="<%= m.getAddress() %>"><br>
+    <input type="submit" value="更新">
+  </form>
+<%--退職処理フォーム--%>
+  <form action="EditServlet?action=retire" method="post">
+    <input type="hidden" name="id" value="<%= m.getId() %>">
+    退職日：<input type="date" name="retire_date"><br>
+    <input type="submit" value="退社処理">
+  </form>
+  <% if (request.getAttribute("retireMessage") != null) { %>
+  <p style="color:green;"><%= request.getAttribute("retireMessage") %></p>
+<% } %>
+  
+<% } %>
+</body>
+</html>
