@@ -9,7 +9,7 @@
 </head>
 <body>
 <h2>社員情報の新規登録</h2>
-<form action="EditServlet?action=register" method="post">
+<form action="${pageContext.request.contextPath}/NewServlet" method="post">
   社員番号：<input type="text" name="employee_id"><br>
   名前：<input type="text" name="name"><br>
   部署：<input type="text" name="department"><br>

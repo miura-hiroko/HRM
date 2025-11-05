@@ -39,9 +39,6 @@ public class EditServlet extends HttpServlet {
     case "new": //入社一覧
       handleNew(request, response);
       break;
-    case "register": //新規登録
-      handleRegister(request, response);
-      break;
     default:
       response.sendRedirect("menu.jsp");
   }
@@ -85,27 +82,5 @@ private void handleNew(HttpServletRequest request, HttpServletResponse response)
 	      throws ServletException, IOException {
 	    response.sendRedirect("new.jsp");
 	  }
-
-	//新規登録
-private void handleRegister(HttpServletRequest request, HttpServletResponse response)
-	      throws ServletException, IOException {
-	    request.setCharacterEncoding("UTF-8");
-
-	    int employeeId = Integer.parseInt(request.getParameter("employee_id"));
-	    String name = request.getParameter("name");
-	    String department = request.getParameter("department");
-	    String hireDate = request.getParameter("hire_date");
-	    String address = request.getParameter("address");
-	    String email = request.getParameter("email");
-	    String phone = request.getParameter("phone");
-
-	    MemberDAO dao = new MemberDAO();
-	    dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
-
-	    // 登録完了後、一覧表示へ遷移
-	    request.setAttribute("Message", "新規登録されました");
-	    request.getRequestDispatcher("JoinerListServlet").forward(request, response);
-	    //response.sendRedirect(request.getContextPath()+"/ListServlet");
-	}
 	}
 

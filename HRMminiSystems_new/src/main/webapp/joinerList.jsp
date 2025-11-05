@@ -8,6 +8,9 @@
 <title>新入社員・新規登録</title>
 </head>
 <body>
+<% if (request.getAttribute("message") != null) { %>
+  <p style="color:green;"><%= request.getAttribute("message") %></p>
+<% } %>
 <h2><%= request.getAttribute("date") %> 以降に入社した社員一覧</h2>
 	<table border="1">
 		<tr>

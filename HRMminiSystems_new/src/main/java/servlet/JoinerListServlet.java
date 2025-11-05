@@ -19,6 +19,12 @@ public class JoinerListServlet extends HttpServlet {
 		
 
 String date = request.getParameter("date"); // : 2025-10-01
+String message = request.getParameter("message");
+
+if (message != null) {
+	  request.setAttribute("message", message);
+	}
+
         MemberDAO dao = new MemberDAO();
         List<Member> joinerList = dao.findJoinersAfter(date);
         request.setAttribute("joinerList", joinerList);

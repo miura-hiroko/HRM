@@ -11,9 +11,10 @@ import javax.servlet.http.HttpServletResponse;
 
 import bean.Member;
 import dao.MemberDAO;
+
 @WebServlet("/ListServlet")
 public class ListServlet extends HttpServlet {
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		 MemberDAO dao = new MemberDAO();
 	        List<Member> memberList = dao.findAll();
 	        
@@ -25,3 +26,4 @@ public class ListServlet extends HttpServlet {
 	        request.getRequestDispatcher("list.jsp").forward(request, response);
 	    }
 	}
+
