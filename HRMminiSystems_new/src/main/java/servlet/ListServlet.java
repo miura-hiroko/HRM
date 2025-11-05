@@ -14,16 +14,18 @@ import dao.MemberDAO;
 
 @WebServlet("/ListServlet")
 public class ListServlet extends HttpServlet {
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		 MemberDAO dao = new MemberDAO();
-	        List<Member> memberList = dao.findAll();
-	        
-	        String message = request.getParameter("message");
-	        if(message !=null && !message.isEmpty()) {
-	        	request.setAttribute(message, message);
-	        }
-	        request.setAttribute("memberList", memberList);
-	        request.getRequestDispatcher("list.jsp").forward(request, response);
-	    }
-	}
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		MemberDAO dao = new MemberDAO();
+		List<Member> memberList = dao.findAll();
 
+		String message = request.getParameter("message");
+		if (message != null && !message.isEmpty()) {
+			request.setAttribute(message, message);
+		}
+		request.setAttribute("memberList", memberList);
+		request.getRequestDispatcher("list.jsp").forward(request, response);
+	}
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		doGet(request, response);
+	}
+}

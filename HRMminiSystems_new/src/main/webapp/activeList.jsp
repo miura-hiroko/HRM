@@ -13,6 +13,8 @@
   <p style="color:green;"><%= request.getAttribute("message") %></p>
 <% } %>
 <h2>在職者一覧</h2>
+<form action="${pageContext.request.contextPath}/menu.jsp" method="post">
+<input type=submit value=メニューに戻る></form>
 
 <table border="1">
   <tr>
@@ -50,8 +52,6 @@
   }
 %>
 </table>
-<form action="${pageContext.request.contextPath}/menu.jsp" method="post">
-<input type=submit value=メニューに戻る></form>
 
 </body>
 </html>

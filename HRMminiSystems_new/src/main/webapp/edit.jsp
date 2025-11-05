@@ -46,16 +46,16 @@
 		<input type="hidden" name="id" value="<%=m.getId()%>">
 		退職日：<input type="date" name="retire_date"><br>
 		<input type="submit" value="退社処理">
-	</form>
 	<%
 	if (request.getAttribute("retireMessage") != null) {
 	%>
 	<p style="color: green;"><%=request.getAttribute("retireMessage")%></p>
-	<%
-	}
-	%>
-	<%
-	}
-	%>
+	</form>
+	<%}%>
+	<%}%>
+	<form action="${pageContext.request.contextPath}/LogoutServlet" method="get">
+		<input type="hidden" name="message" value="ログアウト成功">
+		<button>ログアウト</button>
+	</form>
 </body>
 </html>

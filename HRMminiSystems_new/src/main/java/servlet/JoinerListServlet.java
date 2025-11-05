@@ -17,7 +17,6 @@ import dao.MemberDAO;
 public class JoinerListServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
-
 String date = request.getParameter("date"); // : 2025-10-01
 String message = request.getParameter("message");
 

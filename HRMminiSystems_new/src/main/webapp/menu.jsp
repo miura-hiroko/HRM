@@ -18,7 +18,7 @@
 	}
 	%>
 
-	<h2>
+	<h2>  
 		ようこそ、<%=user.getUsername()%>さん！
 	</h2>
 	<%
@@ -46,18 +46,16 @@
 		<input type="hidden" name="message" value="ログイン成功">
 		<button>在職者一覧</button>
 	</form>
-
 	<%
 	if ("admin".equals(role)) {
 	%>
 	<h3>管理者権限</h3>
 	<form action="edit.jsp">
-		<button>変更</button>(新規・編集・退職）
+		<button>変更</button>(新規・編集・退職）	
 	</form>
 	<%
 	}
 	}
 	%>
-
 </body>
 </html>

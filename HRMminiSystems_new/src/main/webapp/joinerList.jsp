@@ -12,6 +12,9 @@
   <p style="color:green;"><%= request.getAttribute("message") %></p>
 <% } %>
 <h2><%= request.getAttribute("date") %> 以降に入社した社員一覧</h2>
+<form action="${pageContext.request.contextPath}/menu.jsp" metod="post">
+		<button type="submit">メニューに戻る</button>
+	</form>
 	<table border="1">
 		<tr>
 			<th>社員番号</th>
@@ -41,9 +44,5 @@
       }
     %>
 	</table>
-	<form action="${pageContext.request.contextPath}/menu.jsp" metod="post">
-		<button type="submit">メニューに戻る</button>
-	</form>
-
 </body>
 </html>

@@ -17,7 +17,8 @@
   <p style="color:green;"><%= request.getAttribute("message") %></p>
 <% } %>
 <h2>社員一覧</h2>
-
+<form action="${pageContext.request.contextPath}/menu.jsp" method="post">
+<input type=submit value=メニューに戻る></form>
 <table>
   <tr>
     <th>ID</th>
@@ -56,8 +57,5 @@
   }
 %>
 </table>
-
-<form action="${pageContext.request.contextPath}/menu.jsp" method="post">
-<input type=submit value=メニューに戻る></form>
 </body>
 </html>

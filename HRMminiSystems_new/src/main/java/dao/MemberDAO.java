@@ -172,6 +172,8 @@ public class MemberDAO {
 			pstmt.setString(7, phone);
 
 			pstmt.executeUpdate();
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
