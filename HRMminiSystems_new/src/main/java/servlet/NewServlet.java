@@ -1,7 +1,6 @@
 package servlet;
 
 import java.io.IOException;
-import java.net.URLEncoder;
 import java.time.LocalDate;
 
 import javax.servlet.ServletException;
@@ -28,9 +27,13 @@ public class NewServlet extends HttpServlet {
 	    MemberDAO dao = new MemberDAO();
 	    dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
 	    // 登録完了後、一覧表示へ遷移
+	    //今日の日付を取得
 	    String today = LocalDate.now().toString(); //  2025-11-04
-	    String message = URLEncoder.encode("登録完了しました", "UTF-8");
-	    response.sendRedirect(request.getContextPath() + "/JoinerListServlet?date=" + today + "&message="+ message);
-	    
+	    //登録処理が成功したら日付とメッセージをパラメータにして一覧表示へリダイレクト
+	    response.sendRedirect("JoinerListServlet?message=登録完了&date=" + today);
+	    //String message = URLEncoder.encode("登録完了しました", "UTF-8");
+	    //response.sendRedirect(request.getContextPath() + "/JoinerListServlet?date=" + today + "&message="+ message);
+	    //response.sendRedirect("ListServlet?message=登録完了");
+
 	  }
 	}

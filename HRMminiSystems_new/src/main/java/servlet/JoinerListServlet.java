@@ -16,19 +16,22 @@ import dao.MemberDAO;
 @WebServlet("/JoinerListServlet")
 public class JoinerListServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
-String date = request.getParameter("date"); // : 2025-10-01
-String message = request.getParameter("message");
-
-if (message != null) {
-	  request.setAttribute("message", message);
-	}
-
-        MemberDAO dao = new MemberDAO();
-        List<Member> joinerList = dao.findJoinersAfter(date);
-        request.setAttribute("joinerList", joinerList);
-        request.setAttribute("date", date);
-        request.getRequestDispatcher("joinerList.jsp").forward(request, response);
-    
+		 MemberDAO dao = new MemberDAO();
+		//daoのメソッド追加 、new dao の記述
+String dateParam = request.getParameter("date");// : 2025-10-01
+List<Member> memberList;
+if(dateParam != null && !dateParam.isEmpty()) {
+	memberList = dao.findByDate(dateParam); // DAOで日付絞り込み
+} else {
+	memberList= dao.findJoinersByDate(dateParam);
+}
+	// メッセージ処理
+    String message = request.getParameter("message");
+    if (message != null && !message.isEmpty()) {
+        request.setAttribute("message", message);
     }
-	}
+    request.setAttribute("memberList", memberList);
+    request.getRequestDispatcher("joinerList.jsp").forward(request, response);
+}
+
+}

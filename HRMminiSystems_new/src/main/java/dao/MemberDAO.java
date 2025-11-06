@@ -211,5 +211,27 @@ public class MemberDAO {
         }
         return list;
     }
+//日付指定して一覧だせる
+    public List<Member> findByDate(String date) {
+        List<Member> list = new ArrayList<>();
+        String sql = "SELECT * FROM members WHERE DATE(registration_date) = ?";
+        try (Connection conn = ConnectionProvider.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, date);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                // Memberオブジェクトを生成してlistに追加
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+    public List<Member> findJoinersByDate(String date) {
+        String sql = "SELECT * FROM members WHERE DATE(registration_date) = ? AND status = 'active'";
+        // 略 いまから
+    }
 
+
+    
 }
