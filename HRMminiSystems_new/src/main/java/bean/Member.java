@@ -2,7 +2,7 @@ package bean;
 import java.sql.Date;//DBのdateと直接やりとりできる
 
 public class Member {
-	
+	//フィールド
 	//retireDateがnullなら現役社員
 		  private int id;
 		  private int employeeId;
@@ -13,8 +13,9 @@ public class Member {
 		  private String address;
 		  private String email;
 		  private String phone;
-		 
+	//コンストラクタ
 		  public Member() {}
+		  public Member(int i, String string, String string2, String string3) {}
 
 		  public int getId() { return id; }
 		  public int getEmployeeId() { return employeeId; }

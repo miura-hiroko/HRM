@@ -1,6 +1,7 @@
 package servlet;
 
 import java.io.IOException;
+import java.util.List;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -27,6 +28,9 @@ public class EditServlet extends HttpServlet {
 		}
 
 		switch (action) {
+		case "select": //選択　（検索）
+			handleSelect(request, response);
+			break;
 		case "search": //検索
 			handleSearch(request, response);
 			break;
@@ -43,14 +47,25 @@ public class EditServlet extends HttpServlet {
 			response.sendRedirect("menu.jsp");
 		}
 	}
-
+	//選択（部分一致検索）
+	private void handleSelect(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		String selectedId= request.getParameter("selectedId");
+		int id = Integer.parseInt(selectedId);
+		MemberDAO dao = new MemberDAO();
+		Member member = (Member) dao.findById(id);
+		request.setAttribute("member", member);
+		request.getRequestDispatcher("edit.jsp").forward(request, response);
+	}
 	//検索
 	private void handleSearch(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		String keyword = request.getParameter("keyword");
+		//String keyword = request.getParameter("keyword");
 		MemberDAO dao = new MemberDAO();
-		Member member = (Member) dao.findByKeyword(keyword);
-		request.setAttribute("member", member);
+		List<Member>memberList = dao.findListByKeyword(keyword);
+		
+		//Member member = (Member) dao.findByKeyword(keyword);
+		request.setAttribute("memberList", memberList);
 		request.getRequestDispatcher("edit.jsp").forward(request, response);
 	}
 

@@ -24,11 +24,43 @@
 	
 	登録内容の編集・退職処理
 	<form action="EditServlet?action=search" method="post">
+	
 		社員IDまたは名前<input type="text" name="keyword">
 		<input type="submit" value="検索">
 	</form>
 
 	<%-- 検索結果がある場合 --%>
+	<%
+    List<Member> memberList = (List<Member>) request.getAttribute("memberList");
+    if (memberList != null && !memberList.isEmpty()) {
+%>
+    <p>検索結果：</p>
+    <form action="EditServlet" type="hidden" name="action" value="select">
+        <table border="1">
+            <tr>
+                <th>選択</th>
+                <th>ID</th>
+                <th>名前</th>
+                <th>部署</th>
+                <th>住所</th>
+            </tr>
+            <% for (Member m : memberList) { %>
+            //検索ラジオ
+            <tr>
+            
+<td><input type="radio" name="selectedId" value="<%= m.getId() %>"></td>
+    <td><%= m.getId() %></td>
+    <td><%= m.getName() %></td>
+    <td><%= m.getDepartment() %></td>
+    <td><%= m.getAddress() %></td>
+
+            </tr>
+            <% } %>
+        </table>
+        <input type="submit" value="選択">
+    </form>
+<% }%>
+
 	<%
 	if (request.getAttribute("member") != null) {
 		Member m = (Member) request.getAttribute("member");

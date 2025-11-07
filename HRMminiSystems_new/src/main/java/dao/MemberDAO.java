@@ -15,27 +15,32 @@ public class MemberDAO {
 	public MemberDAO() {
 	}
 
-	// ① 社員検索（IDまたは名前）
-	public Member findByKeyword(String keyword) {
-		Member member = null;
+	// ① 社員検索 部分一致複数件検索
+	public List<Member> findListByKeyword(String keyword) {
+		List<Member> list=new ArrayList<>();
 		String sql = "SELECT * FROM members WHERE CAST(employee_id AS CHAR) LIKE ? OR name LIKE ?";
-
+		
 		try (Connection conn = ConnectionProvider.getConnection();
 			PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			
 			pstmt.setString(1, "%" + keyword + "%");
 			pstmt.setString(2, "%" + keyword + "%");
 			ResultSet rs = pstmt.executeQuery();
-
-			if (rs.next()) {
-				 member = mapResultSetToMember(rs);
-		
+			while (rs.next()) {
+				 Member m = new Member(
+				rs.getInt("id"),
+                rs.getString("name"),
+                rs.getString("department"),
+                rs.getString("address")
+                );
+				 list.add(m);
 			}
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		} catch (SQLException e) {
 
 		}
-		return member;
+		return list;
 	}
 
 	// ② 社員情報の更新（名前・部署・住所など）
@@ -80,7 +85,6 @@ public class MemberDAO {
 		try (Connection conn = ConnectionProvider.getConnection();
 				PreparedStatement stmt = conn.prepareStatement(sql);
 				ResultSet rs = stmt.executeQuery()) {
-
 			while (rs.next()) {
 				list.add(mapResultSetToMember(rs));
 			}
@@ -229,9 +233,74 @@ public class MemberDAO {
     }
     public List<Member> findJoinersByDate(String date) {
         String sql = "SELECT * FROM members WHERE DATE(registration_date) = ? AND status = 'active'";
+       
         // 略 いまから
     }
 
+    public List<Member> findByName(String name) {
+        List<Member> list = new ArrayList<>();
+        try (Connection conn = ConnectionProvider.getConnection();
+             PreparedStatement stmt = conn.prepareStatement("SELECT * FROM members WHERE name = ?")) 
+        {
+            stmt.setString(1, name);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                Member m = new Member(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getString("department"),
+                    rs.getString("address")
+                );
+                list.add(m);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        } catch (SQLException e) {
+        	e.printStackTrace();
+        }
+        return list;
+    }
 
+    public Member findById(int id) {
+        Member m = null;
+        try (Connection conn = ConnectionProvider.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM members WHERE id = ?")) {
+            pstmt.setInt(1, id);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                m = new Member(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getString("department"),
+                    rs.getString("address")
+                );
+            }
+        } catch (ClassNotFoundException e) {
+			e.printStackTrace();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        
+		}
+        return m;
+    }
+
+	public String findNameByEmployeeId(int employeeId) {
+		 String name = null;
+		    String sql = "SELECT name FROM members WHERE employee_id = ?";
+
+		    try (Connection conn = ConnectionProvider.getConnection();
+		         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+		        pstmt.setInt(1, employeeId);
+		        ResultSet rs = pstmt.executeQuery();
+		        if (rs.next()) {
+		            name = rs.getString("name");
+		        }
+		    } catch (Exception e) {
+		        e.printStackTrace();
+		    }
+		    return name;
+		}
+		
     
 }

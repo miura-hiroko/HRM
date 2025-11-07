@@ -20,7 +20,7 @@ public class RetiredListServlet extends HttpServlet {
         
         String message = request.getParameter("message");
         if(message !=null && !message.isEmpty()) {
-        	request.setAttribute(message, message);
+        	request.setAttribute("message", message);
         }
 
         request.setAttribute("retiredList", retiredList);

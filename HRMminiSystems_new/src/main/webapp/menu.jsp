@@ -18,8 +18,11 @@
 	}
 	%>
 
-	<h2>  
-		ようこそ、<%=user.getUsername()%>さん！
+	<h2>
+	<%
+	String name = (String) session.getAttribute("name");
+	%>
+		ようこそ、<%= name %>さん！
 	</h2>
 	<%
 	String role = (String) session.getAttribute("role");
@@ -57,5 +60,7 @@
 	}
 	}
 	%>
+	<form action="${pageContext.request.contextPath}/login.jsp" method="post">
+<input type=submit value=ログインに戻る></form>
 </body>
 </html>

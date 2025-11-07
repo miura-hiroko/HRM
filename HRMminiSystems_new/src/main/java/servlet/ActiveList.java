@@ -19,6 +19,11 @@ public class ActiveList extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		MemberDAO dao = new MemberDAO();
         List<Member> activeList = dao.findActiveMembers();
+        
+        String message = request.getParameter("message");
+        if(message !=null && !message.isEmpty()) {
+        	request.setAttribute("message", message);
+        }
 
         request.setAttribute("activeList", activeList);
         request.getRequestDispatcher("activeList.jsp").forward(request, response);
