@@ -7,7 +7,7 @@
 <title>ログアウト画面</title>
 </head>
 <body>
-<h2>ログアウトします</h2>
+<h2>ログアウトしました</h2>
 <br>
 <a href="<%=request.getContextPath()%>/login.jsp"></a>
 <br>

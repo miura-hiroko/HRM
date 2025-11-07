@@ -57,12 +57,12 @@ public class EditServlet extends HttpServlet {
 		request.setAttribute("member", member);
 		request.getRequestDispatcher("edit.jsp").forward(request, response);
 	}
-	//検索
+	//検索　
 	private void handleSearch(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		//String keyword = request.getParameter("keyword");
+		String keyword = request.getParameter("keyword");//フォームから取得
 		MemberDAO dao = new MemberDAO();
-		List<Member>memberList = dao.findListByKeyword(keyword);
+		List<Member>memberList = dao.findListByKeyword(keyword);//取得したキーワードで検索
 		
 		//Member member = (Member) dao.findByKeyword(keyword);
 		request.setAttribute("memberList", memberList);

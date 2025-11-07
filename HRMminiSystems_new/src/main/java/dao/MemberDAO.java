@@ -15,10 +15,11 @@ public class MemberDAO {
 	public MemberDAO() {
 	}
 
-	// ① 社員検索 部分一致複数件検索
+	// ① 社員検索 完全一致？初めに登録したひとがでてきてしまう
 	public List<Member> findListByKeyword(String keyword) {
 		List<Member> list=new ArrayList<>();
-		String sql = "SELECT * FROM members WHERE CAST(employee_id AS CHAR) LIKE ? OR name LIKE ?";
+		//CAST データ型変換　CONCAT文字列を足し合わせて 一意のキーとして使える 新しい文字列を作る
+		String sql = "SELECT * FROM members WHERE CONCAT(employee_id,'') LIKE ? OR name LIKE ?";
 		
 		try (Connection conn = ConnectionProvider.getConnection();
 			PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -27,13 +28,7 @@ public class MemberDAO {
 			pstmt.setString(2, "%" + keyword + "%");
 			ResultSet rs = pstmt.executeQuery();
 			while (rs.next()) {
-				 Member m = new Member(
-				rs.getInt("id"),
-                rs.getString("name"),
-                rs.getString("department"),
-                rs.getString("address")
-                );
-				 list.add(m);
+				 list.add(mapResultSetToMember(rs));
 			}
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
@@ -41,8 +36,8 @@ public class MemberDAO {
 
 		}
 		return list;
+	
 	}
-
 	// ② 社員情報の更新（名前・部署・住所など）
 	public void updateMember(int id, String name, String department, String address) {
 		String sql = "UPDATE members SET name = ?, department = ?, address = ? WHERE id = ?";
@@ -96,7 +91,7 @@ public class MemberDAO {
 		return list;
 	}
 
-	//部署でしぼりこみ
+	//部署でしぼりこみ　いまはつかっていない
 	public List<Member> findByDepartment(String dept) {
 		List<Member> list = new ArrayList<>();
 		String sql = "SELECT * FROM members WHERE department = ?";
@@ -215,7 +210,7 @@ public class MemberDAO {
         }
         return list;
     }
-//日付指定して一覧だせる
+//日付指定して一覧だせる　　
     public List<Member> findByDate(String date) {
         List<Member> list = new ArrayList<>();
         String sql = "SELECT * FROM members WHERE DATE(registration_date) = ?";
@@ -231,12 +226,13 @@ public class MemberDAO {
         }
         return list;
     }
-    public List<Member> findJoinersByDate(String date) {
-        String sql = "SELECT * FROM members WHERE DATE(registration_date) = ? AND status = 'active'";
-       
+    //日付指定汎用？
+    //public List<Member> findJoinersByDate(String date) {
+     //   String sql = "SELECT * FROM members WHERE DATE(registration_date) = ? AND status = 'active'";
+     
         // 略 いまから
-    }
-
+    
+    //名前から一覧を出す　いまはつかっていない
     public List<Member> findByName(String name) {
         List<Member> list = new ArrayList<>();
         try (Connection conn = ConnectionProvider.getConnection();
@@ -261,6 +257,7 @@ public class MemberDAO {
         return list;
     }
 
+    //IDから一覧をだす　いまはつかっていない
     public Member findById(int id) {
         Member m = null;
         try (Connection conn = ConnectionProvider.getConnection();
@@ -283,7 +280,8 @@ public class MemberDAO {
 		}
         return m;
     }
-
+    
+    //社員コードから名前をだす　ログイン後使用
 	public String findNameByEmployeeId(int employeeId) {
 		 String name = null;
 		    String sql = "SELECT name FROM members WHERE employee_id = ?";

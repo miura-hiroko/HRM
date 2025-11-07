@@ -8,16 +8,17 @@
 <title>新規登録画面</title>
 </head>
 <body>
+
 <h2>社員情報の新規登録</h2>
 <form action="${pageContext.request.contextPath}/NewServlet" method="post">
 
-  社員番号：<input type="text" name="employee_id"><br>
+  社員番号：<input type="text" name="employee_id"minlength="6" required><br>
   名前：<input type="text" name="name"><br>
   部署：<input type="text" name="department"><br>
   入社日：<input type="date" name="hire_date"><br>
   住所：<input type="text" name="address"><br>
-  メール：<input type="email" name="email"><br>
-  電話番号：<input type="text" name="phone"><br>
+  メール：<input type="email" name="email" pattern="^[a-zA-Z0-9-_\.]+@[a-zA-Z0-9-_\.]+$" title="メールアドレスを入力してください" required><br>
+  電話番号：<input type="text" name="phone" pattern="^0\d{2,3}-\d{1,4}-\d{4}$" title="ハイフンあり、で半角入力してください" required><br>
   <input type="submit" value="登録">
 </form>
 <form action="${pageContext.request.contextPath}/menu.jsp" method="get">

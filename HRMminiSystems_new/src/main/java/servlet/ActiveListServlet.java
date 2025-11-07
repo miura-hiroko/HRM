@@ -22,7 +22,7 @@ public class ActiveListServlet extends HttpServlet {
         
         String message = request.getParameter("message");
         if(message !=null && !message.isEmpty()) {
-        	request.setAttribute(message, message);
+        	request.setAttribute("message", message);
         }
 
         request.setAttribute("activeList", activeList);
