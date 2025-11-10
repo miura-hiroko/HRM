@@ -47,16 +47,7 @@ public class EditServlet extends HttpServlet {
 			response.sendRedirect("menu.jsp");
 		}
 	}
-	//選択（部分一致検索）
-	private void handleSelect(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		String selectedId= request.getParameter("selectedId");
-		int id = Integer.parseInt(selectedId);
-		MemberDAO dao = new MemberDAO();
-		Member member = (Member) dao.findById(id);
-		request.setAttribute("member", member);
-		request.getRequestDispatcher("edit.jsp").forward(request, response);
-	}
+	
 	//検索　
 	private void handleSearch(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -68,7 +59,16 @@ public class EditServlet extends HttpServlet {
 		request.setAttribute("memberList", memberList);
 		request.getRequestDispatcher("edit.jsp").forward(request, response);
 	}
-
+	//選択
+		private void handleSelect(HttpServletRequest request, HttpServletResponse response)
+				throws ServletException, IOException {
+			String selectedId= request.getParameter("selectedId");
+			int id = Integer.parseInt(selectedId);
+			MemberDAO dao = new MemberDAO();
+			Member member = (Member) dao.findById(id);
+			request.setAttribute("member", member);
+			request.getRequestDispatcher("edit.jsp").forward(request, response);
+		}
 	//更新
 	private void handleUpdate(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -91,7 +91,7 @@ public class EditServlet extends HttpServlet {
 		MemberDAO dao = new MemberDAO();
 		dao.retireMember(id, retireDate);
 		request.setAttribute("retireMessage", "退職日が登録されました");
-		request.getRequestDispatcher("edit.jsp").forward(request, response);
+		request.getRequestDispatcher("retireConfirm.jsp").forward(request, response);
 		//response.sendRedirect("edit.jsp");
 	}
 
