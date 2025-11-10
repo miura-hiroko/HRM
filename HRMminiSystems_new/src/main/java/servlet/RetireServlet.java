@@ -15,9 +15,11 @@ import dao.MemberDAO;
 @WebServlet("/RetireServlet")
 public class RetireServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-
+//確認画面表示
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String idParam = request.getParameter("id");
+		String idParam = request.getParameter("id");// 送られた社員ID
+		String dateParam = request.getParameter("retirementDate"); // ← 入力された退職日
+
         if (idParam == null || idParam.isEmpty()) {
             response.sendRedirect("edit.jsp");
             return;
@@ -38,7 +40,7 @@ public class RetireServlet extends HttpServlet {
 
         if (idParam == null || dateParam == null || idParam.isEmpty() || dateParam.isEmpty()) {
             request.setAttribute("error", "退職日またはIDが未入力です。");
-            request.getRequestDispatcher("confirmRetire.jsp").forward(request, response);
+            request.getRequestDispatcher("retireConfirm.jsp").forward(request, response);
             return;
         }
 

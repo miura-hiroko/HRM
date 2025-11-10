@@ -16,6 +16,12 @@ import dao.MemberDAO;
 public class RetiredListServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//String date = request.getParameter("date");
+		
+		//if (dateParam == null || dateParam.isEmpty()) {
+       //     request.setAttribute("error", "退職日を指定してください。");
+        //    request.getRequestDispatcher("retiredList.jsp").forward(request, response);
+       //     return;
+       // }
 
 		MemberDAO dao = new MemberDAO();
         List<Member> retiredList = dao.findRetiredMembers();

@@ -74,9 +74,8 @@
 	</form>
 	<%--退職処理フォーム--%>
 	<form action="EditServlet?action=retire" method="post">
-		<input type="hidden" name="id" value="<%=m.getId()%>"> 退職日：<input
-			type="date" name="retire_date"><br> <input type="submit"
-			value="退職処理"></form>
+		<input type="hidden" name="id" value="<%=m.getId()%>"> 
+		退職日：<input type="date" name="retire_date"><br> <input type="submit" value="退職処理"></form>
 		<%--退職メッセージ表示--%>
 	<% if (request.getAttribute("retireMessage") != null) { %>
 		<p style="color: green;"><%=request.getAttribute("retireMessage")%></p>
