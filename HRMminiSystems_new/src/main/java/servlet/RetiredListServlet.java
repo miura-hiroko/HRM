@@ -15,6 +15,8 @@ import dao.MemberDAO;
 @WebServlet("/RetiredListServlet")
 public class RetiredListServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		//String date = request.getParameter("date");
+
 		MemberDAO dao = new MemberDAO();
         List<Member> retiredList = dao.findRetiredMembers();
         

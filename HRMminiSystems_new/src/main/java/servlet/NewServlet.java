@@ -17,6 +17,7 @@ public class NewServlet extends HttpServlet {
 			throws ServletException, IOException {
 		request.setCharacterEncoding("UTF-8");
 		
+
 		//try {
 			//登録処理
 		int employeeId = Integer.parseInt(request.getParameter("employee_id"));
@@ -28,6 +29,11 @@ public class NewServlet extends HttpServlet {
 		String phone = request.getParameter("phone");
 
 		MemberDAO dao = new MemberDAO();
+		if (dao.existsByEmployeeId(employeeId)) {
+		    request.setAttribute("error", "この社員番号は既に登録されています。");
+		    request.getRequestDispatcher("new.jsp").forward(request, response);
+		    return;
+		}
 		dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
 		// 登録情報を確認画面に渡す
 		request.setAttribute("employeeId", employeeId);

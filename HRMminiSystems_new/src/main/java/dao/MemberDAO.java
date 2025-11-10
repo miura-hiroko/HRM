@@ -299,6 +299,20 @@ public class MemberDAO {
 		    }
 		    return name;
 		}
-		
-    
+		//社員番号の重複不可
+	public boolean existsByEmployeeId(int employee_id) {
+	    String sql = "SELECT COUNT(*) FROM members WHERE employee_id = ?";
+	    try (Connection conn = ConnectionProvider.getConnection();
+	         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+	        pstmt.setInt(1, employee_id);
+	        ResultSet rs = pstmt.executeQuery();
+	        if (rs.next()) {
+	            return rs.getInt(1) > 0;
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	    return false;
+	}
+
 }
