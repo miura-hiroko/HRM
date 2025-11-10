@@ -1,0 +1,37 @@
+drop database if exists employees;
+create database employees default character set utf8 collate utf8_general_ci;
+drop user if exists 'user'@'localhost';
+create user 'user'@'localhost' identified by 'pass1pass2';
+grant all on employees.* to 'user'@'localhost';
+use employees;
+
+
+CREATE TABLE members (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  employee_id INT,
+  name VARCHAR(20),
+  department VARCHAR(20),
+  hire_date DATE,
+  retire_date DATE,
+  address VARCHAR(30),
+  email VARCHAR(100),
+  phone VARCHAR(20)
+);
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  employee_id INT,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('admin', 'user') NOT NULL
+);
+
+
+INSERT INTO users (id, employee_id,username, password, role) VALUES (1,250001,'hiroko_admin', 'CxTVAaWURCoBxoWVQbyz6BZNGD0yk3uFGDVEL2nVyU4=', 'admin');
+INSERT INTO users (id, employee_id,username, password, role) VALUES (2,250002,'tarou', 'bPYV1byqx3g1Ko8fM2DSPwLzTsGC4lmJf9bOSF14cNQ=', 'user');   
+INSERT INTO users (id, employee_id,username, password, role) VALUES (3,250003,'kenta', 'WQasNhoTfi0oZGXNZYjrtaw/WulVABEAvEFXfD11F2Q=', 'user');
+
+
+
+INSERT INTO members (id, employee_id,name, department, hire_date,retire_date,address,email,phone) VALUES (1,250001,'三浦 裕子','人事','2020-03-20',null,'滋賀県長浜市','kk-kk@gmail.com', '060-1355-1888');
+
+
