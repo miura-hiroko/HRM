@@ -257,7 +257,7 @@ public class MemberDAO {
         return list;
     }
 
-    //IDから一覧をだす　いまはつかっていない
+    //IDから一覧をだす
     public Member findById(int id) {
         Member m = null;
         try (Connection conn = ConnectionProvider.getConnection();

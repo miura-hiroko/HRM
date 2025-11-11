@@ -17,30 +17,29 @@
 	}
 	%>
 	<h2>社員情報の管理</h2>
-	
-	
+
+
 	<h3>新入社員 登録</h3>
 	<form action="EditServlet?action=new" method="post">
 		<button>新規登録</button>
 	</form>
 
-	<h3>登録内容の編集・退職処理</h3>
+	<h3>登録内容の編集</h3>
 	<%
     Member member = (Member) request.getAttribute("member");
     List<Member> memberList = (List<Member>) request.getAttribute("memberList");
-%>
-	
+	%>
+
 	<!-- 検索フォーム -->
 	<form action="EditServlet?action=search" method="post">
 		社員IDまたは名前<input type="text" name="keyword"> <input
 			type="submit" value="検索">
 	</form>
+	<% if (memberList != null && memberList.isEmpty()) { %>
+  <p style="color: red;">該当する社員が見つかりませんでした。</p>
+<% } else if (memberList != null) { %>
 	
-	<%-- 検索結果一覧 --%>
-	<%
-	if (memberList != null && !memberList.isEmpty()) {
-	%>
-
+	
 	<h3>検索結果：</h3>
 	<form action="EditServlet?action=select" method="post">
 		<table border="1">
@@ -51,63 +50,63 @@
 				<th>部署</th>
 				<th>住所</th>
 			</tr>
-			<%
-			for (Member m : memberList) {
-			%>
-
-			<%-- 検索ラジオボタン--%>
+			
+			<% for (Member m : memberList) { %>
 			<tr>
-				<td><input type="radio" name="selectedId"
-					value="<%=m.getId()%>" required></td>
+				<td><input type="radio" name="selectedId" value="<%=m.getId()%>" required></td>
 				<td><%=m.getId()%></td>
 				<td><%=m.getName()%></td>
 				<td><%=m.getDepartment()%></td>
 				<td><%=m.getAddress()%></td>
 			</tr>
-			<%
-			}
-			%>
+			<% }  %>
 		</table>
 		<input type="submit" value="選択して編集">
 	</form>
+	<% } %>
+	
 	<%
-	}
-	%>
-
-	<% if (member != null) { 
-	//if (request.getAttribute("member") != null) {
-	//	Member m = (Member) request.getAttribute("member");
+	if (request.getAttribute("member") != null) {
+		Member m = (Member) request.getAttribute("member");
 	%>
 	<%-- 更新処理フォーム --%>
 	<h3>編集</h3>
 	<form action="EditServlet?action=update" method="post">
-		<input type="hidden" name="id" value="=member.getId()">
-		<%--=m.getId()--%>
-		名前：<input type="text" name="name" value="<%=member.getName()%>"><br>
-		部署：<input type="text" name="department" value="<%=member.getDepartment()%>"><br>
-		住所：<input type="text" name="address" value="<%=member.getAddress()%>"><br>
+		<input type="hidden" name="id" value="<%=m.getId()%>"> 
+		名前：<input type="text" name="name" value="<%=m.getName()%>"><br>
+		部署：<input type="text" name="department" value="<%=m.getDepartment()%>"><br>
+		住所：<input type="text" name="address" value="<%=m.getAddress()%>"><br>
 		<input type="submit" value="更新">
 	</form>
+	<% if (request.getAttribute("updateMessage") != null) { %>
+	<p style="color: green;"><%=request.getAttribute("updateMessage")%></p>
+	<% } %>
 	
+	
+	<h3>退職処理</h3>
+	<form action="retire.jsp" method="post">
+  	<input type="hidden" name="selectedId" value="<%= m.getId() %>"><br>
+  	<input type="submit" value="退職処理へ">
+	</form>
+	<% } %>
+	とりあえずもどす
 	<%--退職処理フォーム--%>
 	<h3>退職処理</h3>
 	<form action="EditServlet?action=retire" method="post">
-		<input type="hidden" name="id" value="<%=m.getId()%>"> 
-		退職日：<input type="date" name="retire_date"><br> 
-		<input type="submit" value="退職処理">
-	
+		<input type="hidden" name="id" value="<%=m.getId()%>"> 退職日：<input
+			type="date" name="retire_date"><br> <input type="submit"
+			value="退職処理">
+	</form>
 	<%--退職メッセージ表示--%>
 	<%
 	if (request.getAttribute("retireMessage") != null) {
 	%>
 	<p style="color: green;"><%=request.getAttribute("retireMessage")%></p>
-	</form>
-	<%
-	}
-	%>
-	<%
-	}
-	%>
+
+	<% } %>
+	<% } %>
+
+	<%-- メニューに戻る --%>
 	<form action="${pageContext.request.contextPath}/menu.jsp"
 		method="post">
 		<input type=submit value=メニューに戻る>

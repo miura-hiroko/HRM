@@ -15,8 +15,13 @@ public class Member {
 		  private String phone;
 	//コンストラクタ
 		  public Member() {}
-		  public Member(int i, String string, String string2, String string3) {}
-
+		  public Member(int id, String name, String department, String address) {
+			  this.id = id;
+		      this.name = name;
+		      this.department = department;
+		      this.address = address;
+		    }
+	//getterメソッド
 		  public int getId() { return id; }
 		  public int getEmployeeId() { return employeeId; }
 		  public String getName() { return name; }
