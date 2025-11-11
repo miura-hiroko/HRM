@@ -82,20 +82,11 @@
 	<p style="color: green;"><%=request.getAttribute("updateMessage")%></p>
 	<% } %>
 	
-	
-	<h3>退職処理</h3>
-	<form action="retire.jsp" method="post">
-  	<input type="hidden" name="selectedId" value="<%= m.getId() %>"><br>
-  	<input type="submit" value="退職処理へ">
-	</form>
-	<% } %>
-	とりあえずもどす
 	<%--退職処理フォーム--%>
 	<h3>退職処理</h3>
 	<form action="EditServlet?action=retire" method="post">
-		<input type="hidden" name="id" value="<%=m.getId()%>"> 退職日：<input
-			type="date" name="retire_date"><br> <input type="submit"
-			value="退職処理">
+		<input type="hidden" name="id" value="<%=m.getId()%>"> 
+		退職日：<input type="date" name="retire_date"><br> <input type="submit" value="退職処理">
 	</form>
 	<%--退職メッセージ表示--%>
 	<%
