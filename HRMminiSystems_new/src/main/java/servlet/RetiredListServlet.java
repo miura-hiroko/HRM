@@ -22,15 +22,18 @@ public class RetiredListServlet extends HttpServlet {
         //    request.getRequestDispatcher("retiredList.jsp").forward(request, response);
        //     return;
        // }
+		String date = request.getParameter("date"); // : 2025-10-01
+		String message = request.getParameter("message");
+		
+		 if(message !=null && !message.isEmpty()) {
+	        	request.setAttribute("message", message);
+	        }
 
 		MemberDAO dao = new MemberDAO();
         List<Member> retiredList = dao.findRetiredMembers();
         
-        String message = request.getParameter("message");
-        if(message !=null && !message.isEmpty()) {
-        	request.setAttribute("message", message);
-        }
-
+      
+       
         request.setAttribute("retiredList", retiredList);
         request.getRequestDispatcher("retiredList.jsp").forward(request, response);
     }
