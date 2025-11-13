@@ -1,8 +1,8 @@
 package servlet;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
-import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -15,11 +15,9 @@ import dao.MemberDAO;
 public class NewServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		request.setCharacterEncoding("UTF-8");
-		
 
-		//try {
-			//登録処理
+		request.setCharacterEncoding("UTF-8");
+
 		int employeeId = Integer.parseInt(request.getParameter("employee_id"));
 		String name = request.getParameter("name");
 		String department = request.getParameter("department");
@@ -29,31 +27,27 @@ public class NewServlet extends HttpServlet {
 		String phone = request.getParameter("phone");
 
 		MemberDAO dao = new MemberDAO();
-		dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
-		//if (dao.existsByEmployeeId(employeeId)) {
-		//    request.setAttribute("error", "この社員番号は既に登録されています。");
-		//    request.getRequestDispatcher("new.jsp").forward(request, response);
-		//    return;
-		//}
-		dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
-		// 登録情報を確認画面に渡す
-		request.setAttribute("employeeId", employeeId);
-		request.setAttribute("name", name);
-		request.setAttribute("department", department);
-		request.setAttribute("hireDate", hireDate);
-		request.setAttribute("address", address);
-		request.setAttribute("email", email);
-		request.setAttribute("phone", phone);
+		String message;
+		try {
+			int result =dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
+			if (result > 0) {
+		        message = "新規登録完了しました";
+		    } else {
+		        message = "登録できませんでした：不明な理由で登録されませんでした";
+		    }
+		} catch (SQLException e) {
+			// MySQLのユニークキー違反を判定
+			if ("23000".equals(e.getSQLState())) {
+				message = "登録できませんでした：電話番号またはメールが既に登録されています";
+			} else {
+				message = "登録できませんでした：システムエラー";
+			}
+		}
+		 // sendRedirectでメッセージを渡す
+        response.sendRedirect("ListServlet?message=" + java.net.URLEncoder.encode(message, "UTF-8"));
 
-		request.setAttribute("message", "新規登録完了");
-		RequestDispatcher dp = request.getRequestDispatcher("newConfirm.jsp");
-		dp.forward(request, response);
-	
-		/*} catch (NumberFormatException e) {
-			//社員番号が数値でない場合のエラーハンドリング
-	    request.setAttribute("error", "社員番号の形式が正しくありません");
-	    RequestDispatcher dp=request.getRequestDispatcher("/new.jsp");
-	    dp.forward(request, response);
-		}*/
-}
+		// 登録完了後、一覧表示へ遷移
+		//request.setAttribute("Message", "新規登録されました");
+		//request.getRequestDispatcher("list.jsp").forward(request, response);
+	}
 }

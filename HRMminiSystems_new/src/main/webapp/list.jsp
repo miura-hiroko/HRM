@@ -13,9 +13,11 @@
   </style>
 </head>
 <body>
+
 <% if (request.getAttribute("message") != null) { %>
   <p style="color:green;"><%= request.getAttribute("message") %></p>
 <% } %>
+
 <h2>社員一覧</h2>
 <form action="${pageContext.request.contextPath}/menu.jsp" method="post">
 <input type=submit value=メニューに戻る></form>

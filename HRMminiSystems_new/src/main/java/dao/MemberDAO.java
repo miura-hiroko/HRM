@@ -154,8 +154,8 @@ public class MemberDAO {
 	}
 
 	//⑤新規登録
-	public void insertMember(int employeeId, String name, String department, String hireDate,
-			String address, String email, String phone) {
+	public int insertMember(int employeeId, String name, String department, String hireDate,
+			String address, String email, String phone) throws SQLException {
 		String sql = "INSERT INTO members (employee_id, name, department, hire_date, address, email, phone) " +
 				"VALUES (?, ?, ?, ?, ?, ?, ?)";
 
@@ -170,11 +170,13 @@ public class MemberDAO {
 			pstmt.setString(6, email);
 			pstmt.setString(7, phone);
 
-			pstmt.executeUpdate();
+			return pstmt.executeUpdate();//成功なら１、失敗なら０
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
+			return 0;//エラー時は０を返す
 		} catch (Exception e) {
 			e.printStackTrace();
+			return 0;//エラー時は０を返す
 		}
 	}
 	 // 共通：ResultSetをMemberに変換

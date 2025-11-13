@@ -10,11 +10,12 @@
 <body>
 
 <h2>社員情報の新規登録</h2>
-<form action="${pageContext.request.contextPath}/NewServlet" method="post">
+<form action="${pageContext.request.contextPath}/NewConfirmServlet" method="post">
 
   社員番号：<input type="text" name="employee_id"minlength="6" required><br>
   名前：<input type="text" name="name"><br>
-  部署：<select name="department" required>
+  部署：
+  <select name="department" required>
  <option value="">選択してください</option>
  <option value="人事">人事</option>
  <option value="営業">営業</option>
