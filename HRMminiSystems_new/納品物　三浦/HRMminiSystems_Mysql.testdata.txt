@@ -33,5 +33,8 @@ INSERT INTO users (id, employee_id,username, password, role) VALUES (3,250003,'k
 
 
 INSERT INTO members (id, employee_id,name, department, hire_date,retire_date,address,email,phone) VALUES (1,250001,'三浦 裕子','人事','2020-03-20',null,'滋賀県長浜市','kk-kk@gmail.com', '060-1355-1888');
+INSERT INTO members (id, employee_id,name, department, hire_date,retire_date,address,email,phone) VALUES (2,250002,'山田太郎','人事','2020-02-20',null,'愛知県名古屋市','kk-tt@gmail.com', '080-1355-1888');
+
+
 
 
