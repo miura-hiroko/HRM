@@ -33,8 +33,54 @@ INSERT INTO users (id, employee_id,username, password, role) VALUES (3,250003,'k
 
 
 INSERT INTO members (id, employee_id,name, department, hire_date,retire_date,address,email,phone) VALUES (1,250001,'三浦 裕子','人事','2020-03-20',null,'滋賀県長浜市','kk-kk@gmail.com', '060-1355-1888');
-INSERT INTO members (id, employee_id,name, department, hire_date,retire_date,address,email,phone) VALUES (2,250002,'山田太郎','人事','2020-02-20',null,'愛知県名古屋市','kk-tt@gmail.com', '080-1355-1888');
+INSERT INTO members (id, employee_id,name, department, hire_date,retire_date,address,email,phone) VALUES (2,250002,'山田 太郎','人事','2020-02-20',null,'愛知県名古屋市','kk-tt@gmail.com', '080-1355-1888');
+INSERT INTO members (id, employee_id,name, department, hire_date,retire_date,address,email,phone) VALUES (3,250003,'川崎 健太','人事','2025-11-20',null,'愛知県安城市','pp-tt@gmail.com', '070-1355-1888');
+
+INSERT INTO members (id, employee_id,name, department, hire_date,retire_date,address,email,phone) VALUES (4,250004,'川崎 佳','営業','2025-10-01',null,'愛知県岡崎市','pp-ss@gmail.com', '090-1355-2888');
 
 
 
+
+
+ALTER TABLE users
+ADD CONSTRAINT fk_employee
+FOREIGN KEY (employee_id)
+REFERENCES members(employee_id)
+ON DELETE CASCADE
+ON UPDATE CASCADE;
+
+ALTER TABLE users ADD UNIQUE (employee_id);
+
+ALTER TABLE members ADD UNIQUE (employee_id);
+
+mysql> desc users;
++-------------+----------------------+------+-----+---------+----------------+
+| Field       | Type                 | Null | Key | Default | Extra          |
++-------------+----------------------+------+-----+---------+----------------+
+| id          | int                  | NO   | PRI | NULL    | auto_increment |
+| employee_id | int                  | YES  | UNI | NULL    |                |
+| username    | varchar(50)          | NO   | UNI | NULL    |                |
+| password    | varchar(255)         | NO   |     | NULL    |                |
+| role        | enum('admin','user') | NO   |     | NULL    |                |
++-------------+----------------------+------+-----+---------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> desc members;
++-------------+--------------+------+-----+---------+----------------+
+| Field       | Type         | Null | Key | Default | Extra          |
++-------------+--------------+------+-----+---------+----------------+
+| id          | int          | NO   | PRI | NULL    | auto_increment |
+| employee_id | int          | YES  | MUL | NULL    |                |
+| name        | varchar(20)  | YES  |     | NULL    |                |
+| department  | varchar(20)  | YES  |     | NULL    |                |
+| hire_date   | date         | YES  |     | NULL    |                |
+| retire_date | date         | YES  |     | NULL    |                |
+| address     | varchar(30)  | YES  |     | NULL    |                |
+| email       | varchar(100) | YES  | UNI | NULL    |                |
+| phone       | varchar(20)  | YES  | UNI | NULL    |                |
++-------------+--------------+------+-----+---------+----------------+
+9 rows in set (0.00 sec)
+
+
+ALTER TABLE users MODIFY role ENUM('admin','user','inactive');
 
