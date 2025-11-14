@@ -84,6 +84,12 @@
 	
 	<%--退職処理フォーム--%>
 	<h3>退職処理</h3>
+	<!-- エラーメッセージ表示 -->
+<% if (request.getAttribute("errorMessage") != null) { %>
+    <p style="color: red;"><%= request.getAttribute("errorMessage") %></p>
+<% } %>
+	
+	
 	<form action="EditServlet?action=retire" method="post">
 		<input type="hidden" name="id" value="<%=m.getId()%>"> 
 		退職日：<input type="date" name="retire_date"><br> <input type="submit" value="退職処理">
@@ -96,6 +102,7 @@
 
 	<% } %>
 	<% } %>
+
 
 	<%-- メニューに戻る --%>
 	<form action="${pageContext.request.contextPath}/menu.jsp"

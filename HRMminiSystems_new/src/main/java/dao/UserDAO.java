@@ -43,4 +43,16 @@ public class UserDAO {
 	}
 		return user;
 }
+
+
+public void deleteInactiveUsers() {
+    String sql = "DELETE FROM users WHERE role = 'inactive'";
+    try (Connection conn = ConnectionProvider.getConnection();
+         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.executeUpdate();
+    } catch (ClassNotFoundException | SQLException e) {
+        e.printStackTrace();
+    }
+}
+
 }

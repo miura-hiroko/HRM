@@ -40,11 +40,11 @@ public class EditServlet extends HttpServlet {
 		case "retire": //退職
 			handleRetire(request, response);
 			break;
-		case "retireForm":
+		case "retireForm"://退職表示用？
 		    handleRetireForm(request, response);
 		    break;
 
-		case "new": //新規登録？
+		case "new": //新規登録フォームへ遷移
 			handleNew(request, response);
 			break;
 		default:

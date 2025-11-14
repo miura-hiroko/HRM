@@ -33,21 +33,22 @@
 		<input type="hidden" name="message" value="ログイン成功">
 		<button>一覧表示</button>
 	</form>
-	<form action="${pageContext.request.contextPath}/RetiredListServlet"
-		method="get">
-		<input type="hidden" name="message" value="ログイン成功">
-		<button>退職者一覧</button>
-	</form>
+	
 	<form action="${pageContext.request.contextPath}/JoinerListServlet"
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">
 		<button>新入社員一覧</button>
 		<input type="date" name="date">：指定日付以降表示
 	</form>
+	<form action="${pageContext.request.contextPath}/RetiredListServlet"
+		method="get">
+		<input type="hidden" name="message" value="ログイン成功">
+		<button>退職者一覧</button>
+	</form>
 	<form action="${pageContext.request.contextPath}/ActiveListServlet"
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">
-		<button>在職者一覧</button>
+		<button>在職者一覧</button>(退職予定、退職者の方は除く)
 	</form>
 	<%
 	if ("admin".equals(role)) {

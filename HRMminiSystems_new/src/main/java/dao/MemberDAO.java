@@ -15,7 +15,7 @@ public class MemberDAO {
 	public MemberDAO() {
 	}
 
-	// ① 社員検索 完全一致？初めに登録したひとがでてきてしまう
+	// ① 社員検索 
 	public List<Member> findListByKeyword(String keyword) {
 		List<Member> list=new ArrayList<>();
 		//CAST データ型変換　CONCAT文字列を足し合わせて 一意のキーとして使える 新しい文字列を作る
