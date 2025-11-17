@@ -12,20 +12,30 @@ import javax.servlet.http.HttpServletResponse;
 import bean.Member;
 import dao.MemberDAO;
 
-
 @WebServlet("/ActiveListServlet")
 public class ActiveListServlet extends HttpServlet {
-	
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		MemberDAO dao = new MemberDAO();
-        List<Member> activeList = dao.findActiveMembers();
-        
-        String message = request.getParameter("message");
-        if(message !=null && !message.isEmpty()) {
-        	request.setAttribute("message", message);
-        }
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 
-        request.setAttribute("activeList", activeList);
-        request.getRequestDispatcher("activeList.jsp").forward(request, response);
-    }
+		String date = request.getParameter("date"); // 例: 2025-11-01
+		MemberDAO dao = new MemberDAO();
+		List<Member> activeList;
+
+		if (date != null && !date.isEmpty()) {
+			activeList = dao.findActiveMembersOnDate(date);
+		} else {
+
+			activeList = dao.findActiveMembers(); // 全在職者（退職日がnull）
+		}
+
+		request.setAttribute("activeList", activeList);
+		request.setAttribute("date", date);
+
+		String message = request.getParameter("message");
+		if (message != null && !message.isEmpty()) {
+			request.setAttribute("message", message);
+		}
+
+		request.getRequestDispatcher("activeList.jsp").forward(request, response);
+	}
 }

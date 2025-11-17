@@ -44,11 +44,13 @@
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">
 		<button>退職者一覧</button>
+		 <input type="date" name="date">：指定日付以降表示
 	</form>
 	<form action="${pageContext.request.contextPath}/ActiveListServlet"
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">
-		<button>在職者一覧</button>(退職予定、退職者の方は除く)
+		<button>在職者一覧</button>
+		<input type="date" name="date">:指定日日付時点で在職
 	</form>
 	<%
 	if ("admin".equals(role)) {

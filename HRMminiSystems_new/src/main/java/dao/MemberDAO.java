@@ -133,6 +133,47 @@ public class MemberDAO {
 		return list;
 	}
 
+	public List<Member> findActiveMembersAfter(String date) {
+	    List<Member> list = new ArrayList<>();
+	    String sql = "SELECT * FROM members WHERE hire_date >= ? AND (retire_date IS NULL OR retire_date > ?) ORDER BY hire_date";
+
+	    try (Connection conn = ConnectionProvider.getConnection();
+	         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+	        pstmt.setString(1, date);
+	        pstmt.setString(2, date);
+	        try (ResultSet rs = pstmt.executeQuery()) {
+	            while (rs.next()) {
+	                list.add(mapResultSetToMember(rs));
+	            }
+	        }
+	    } catch (ClassNotFoundException e) {
+	        e.printStackTrace();
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	    return list;
+	}
+	
+	public List<Member> findActiveMembersOnDate(String date) {
+	    List<Member> list = new ArrayList<>();
+	    String sql = "SELECT * FROM members WHERE hire_date <= ? AND (retire_date IS NULL OR retire_date > ?) ORDER BY hire_date";
+
+	    try (Connection conn = ConnectionProvider.getConnection();
+	         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+	        pstmt.setString(1, date);
+	        pstmt.setString(2, date);
+	        try (ResultSet rs = pstmt.executeQuery()) {
+	            while (rs.next()) {
+	                list.add(mapResultSetToMember(rs));
+	            }
+	        }
+	    } catch (ClassNotFoundException e) {
+	        e.printStackTrace();
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	    return list;
+	}
 	//退職者一覧
 	public List<Member> findRetiredMembers() {
 		List<Member> list = new ArrayList<>();
@@ -152,7 +193,28 @@ public class MemberDAO {
 		}
 		return list;
 	}
+	
+	public List<Member> findRetiredMembersAfter(String date) {
+	    List<Member> list = new ArrayList<>();
+	    String sql = "SELECT * FROM members WHERE retire_date IS NOT NULL AND retire_date >= ? ORDER BY retire_date DESC";
 
+	    try (Connection conn = ConnectionProvider.getConnection();
+	         PreparedStatement pstmt = conn.prepareStatement(sql)) {
+	        pstmt.setString(1, date);
+	        try (ResultSet rs = pstmt.executeQuery()) {
+	            while (rs.next()) {
+	                list.add(mapResultSetToMember(rs));
+	            }
+	        }
+	    } catch (ClassNotFoundException e) {
+	        e.printStackTrace();
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	    return list;
+	}
+
+	
 	//⑤新規登録
 	public int insertMember(int employeeId, String name, String department, String hireDate,
 			String address, String email, String phone) throws SQLException {

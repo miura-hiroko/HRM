@@ -15,7 +15,7 @@ import dao.MemberDAO;
 @WebServlet("/RetiredListServlet")
 public class RetiredListServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		//String date = request.getParameter("date");
+		
 		
 		//if (dateParam == null || dateParam.isEmpty()) {
        //     request.setAttribute("error", "退職日を指定してください。");
@@ -30,8 +30,13 @@ public class RetiredListServlet extends HttpServlet {
 	        }
 
 		MemberDAO dao = new MemberDAO();
-        List<Member> retiredList = dao.findRetiredMembers();
-        
+        List<Member> retiredList;
+
+if (date != null && !date.isEmpty()) {
+            retiredList = dao.findRetiredMembersAfter(date);
+        } else {
+            retiredList = dao.findRetiredMembers(); // 全退職者
+        }
       
        
         request.setAttribute("retiredList", retiredList);
