@@ -1,6 +1,7 @@
 package dao;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -39,15 +40,17 @@ public class MemberDAO {
 	
 	}
 	// ② 社員情報の更新（名前・部署・住所など）
-	public void updateMember(int id, String name, String department, String address) {
-		String sql = "UPDATE members SET name = ?, department = ?, address = ? WHERE id = ?";
+	public void updateMember(int id, String name, String department, String address,String email,String phone) {
+		String sql = "UPDATE members SET name = ?, department = ?, address = ? ,email = ?, phone = ?, WHERE id = ?";
 
 		try (Connection conn = ConnectionProvider.getConnection();
 				PreparedStatement pstmt = conn.prepareStatement(sql)) {
 			pstmt.setString(1, name);
 			pstmt.setString(2, department);
 			pstmt.setString(3, address);
-			pstmt.setInt(4, id);
+			pstmt.setString(4, email);
+			pstmt.setString(5, phone);
+			pstmt.setInt(6, id);
 			pstmt.executeUpdate();
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
@@ -132,7 +135,7 @@ public class MemberDAO {
 		}
 		return list;
 	}
-
+//日付指定
 	public List<Member> findActiveMembersAfter(String date) {
 	    List<Member> list = new ArrayList<>();
 	    String sql = "SELECT * FROM members WHERE hire_date >= ? AND (retire_date IS NULL OR retire_date > ?) ORDER BY hire_date";
@@ -153,7 +156,7 @@ public class MemberDAO {
 	    }
 	    return list;
 	}
-	
+	//日付指定まで在職している一覧
 	public List<Member> findActiveMembersOnDate(String date) {
 	    List<Member> list = new ArrayList<>();
 	    String sql = "SELECT * FROM members WHERE hire_date <= ? AND (retire_date IS NULL OR retire_date > ?) ORDER BY hire_date";
@@ -262,8 +265,11 @@ public class MemberDAO {
 
         try (Connection conn = ConnectionProvider.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
-            pstmt.setString(1, date); // 例: "2025-10-01"
+//文字列から　java.sql.Dateに変換
+        	Date sqlDate=Date.valueOf(date);
+        	
+        	//SQLに安全に
+            pstmt.setDate(1, sqlDate); // 例: "2025-10-01"
             ResultSet rs = pstmt.executeQuery();
 
             while (rs.next()) {
@@ -277,13 +283,20 @@ public class MemberDAO {
 //日付指定して一覧だせる　　
     public List<Member> findByDate(String date) {
         List<Member> list = new ArrayList<>();
-        String sql = "SELECT * FROM members WHERE DATE(registration_date) = ?";
+        String sql = "SELECT * FROM members WHERE hire_date <= ? AND (retire_date IS NULL OR retire_date >= ?)";
         try (Connection conn = ConnectionProvider.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, date);
+        	//date java.sql.Dateに変換
+        	Date sqldate = Date.valueOf(date);
+        	//1番目と2番目の？に同じdateをセット
+        	
+            pstmt.setDate(1, sqldate);
+            pstmt.setDate(2, sqldate);
             ResultSet rs = pstmt.executeQuery();
+            
             while (rs.next()) {
                 // Memberオブジェクトを生成してlistに追加
+            	 list.add(mapResultSetToMember(rs));
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -329,12 +342,16 @@ public class MemberDAO {
             pstmt.setInt(1, id);
             ResultSet rs = pstmt.executeQuery();
             if (rs.next()) {
-                m = new Member(
-                    rs.getInt("id"),
-                    rs.getString("name"),
-                    rs.getString("department"),
-                    rs.getString("address")
-                );
+                m = new Member();
+                m.setId(rs.getInt("id"));
+                m.setEmployeeId(rs.getInt("employee_id"));
+                m.setName(rs.getString("name"));
+                m.setDepartment(rs.getString("department"));
+                m.setHireDate(rs.getDate("hire_date"));
+                m.setRetireDate(rs.getDate("retire_date"));
+                m.setAddress(rs.getString("address"));
+                m.setEmail(rs.getString("email"));
+                m.setPhone(rs.getString("phone"));
             }
         } catch (ClassNotFoundException e) {
 			e.printStackTrace();

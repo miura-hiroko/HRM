@@ -20,6 +20,11 @@ public class JoinerListServlet extends HttpServlet {
 String date = request.getParameter("date"); // : 2025-10-01
 String message = request.getParameter("message");
 
+if(date == null || date.isEmpty()) {
+	request.setAttribute("message", "日付を入力してください");
+	request.getRequestDispatcher("menu.jsp").forward(request, response);
+	return;
+}
 if (message != null) {
 	  request.setAttribute("message", message);
 	}

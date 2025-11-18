@@ -5,6 +5,11 @@
 <head>
 <meta charset="UTF-8">
 <title>新規登録入力内容の確認</title>
+<style>
+    table { border-collapse: collapse; width: 50%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+</style>
 </head>
 <body>
 
@@ -29,15 +34,16 @@
   <input type="hidden" name="phone" value="${phone}">
   <input type="submit" value="登録">
 </form>
+
 <!-- 戻るボタン -->
 <form action="${pageContext.request.contextPath}/new.jsp" method="get">
   <input type="submit" value="戻る">
 </form>
 
  
-    <form action="${pageContext.request.contextPath}/menu.jsp" method="get">
+<form action="${pageContext.request.contextPath}/menu.jsp" method="get">
         <input type="submit" value="メニューに戻る">
-    </form>
+</form>
 
 </body>
 </html>

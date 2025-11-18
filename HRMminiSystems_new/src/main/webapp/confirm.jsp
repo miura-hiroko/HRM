@@ -6,8 +6,6 @@
 <head>
 <meta charset="UTF-8">
 <title>登録完了画面</title>
-</head>
-<body>
 <style>
     table { border-collapse: collapse; width: 50%; margin-top: 20px; }
     th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
@@ -15,7 +13,6 @@
 </style>
 </head>
 <body>
-
 <%
     String actionType = (String) request.getAttribute("actionType");
     Member member = (Member) request.getAttribute("member");

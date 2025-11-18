@@ -15,15 +15,16 @@ import dao.MemberDAO;
 @WebServlet("/ListServlet")
 public class ListServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
 		MemberDAO dao = new MemberDAO();
 		
 		//パラメータ空日付を取得
-		String dateParam= request.getParameter("date");
+		String date= request.getParameter("date");
 		
 		List<Member> memberList;
-		if(dateParam !=null && !dateParam.isEmpty()) {
+		if(date !=null && !date.isEmpty()) {
 			//指定日付で絞込（DAOにメソッド追加）
-			memberList=dao.findByDate(dateParam);
+			memberList=dao.findByDate(date);
 		}else {
 			//全件取得
 			memberList= dao.findAll();

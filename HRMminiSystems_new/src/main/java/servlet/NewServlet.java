@@ -1,7 +1,7 @@
 package servlet;
 
 import java.io.IOException;
-import java.sql.SQLException;
+import java.sql.Date;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -9,6 +9,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import bean.Member;
 import dao.MemberDAO;
 
 @WebServlet("/NewServlet")
@@ -17,7 +18,7 @@ public class NewServlet extends HttpServlet {
 			throws ServletException, IOException {
 
 		request.setCharacterEncoding("UTF-8");
-
+		//入力値を取得
 		int employeeId = Integer.parseInt(request.getParameter("employee_id"));
 		String name = request.getParameter("name");
 		String department = request.getParameter("department");
@@ -27,27 +28,31 @@ public class NewServlet extends HttpServlet {
 		String phone = request.getParameter("phone");
 
 		MemberDAO dao = new MemberDAO();
-		String message;
+		int result = 0;
 		try {
-			int result =dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
-			if (result > 0) {
-		        message = "新規登録完了しました";
-		    } else {
-		        message = "登録できませんでした：不明な理由で登録されませんでした";
-		    }
-		} catch (SQLException e) {
-			// MySQLのユニークキー違反を判定
-			if ("23000".equals(e.getSQLState())) {
-				message = "登録できませんでした：電話番号またはメールが既に登録されています";
-			} else {
-				message = "登録できませんでした：システムエラー";
-			}
+			result = dao.insertMember(employeeId, name, department, hireDate, address, email, phone);
+		} catch (Exception e) {
+			e.printStackTrace();
 		}
-		 // sendRedirectでメッセージを渡す
-        response.sendRedirect("ListServlet?message=" + java.net.URLEncoder.encode(message, "UTF-8"));
 
-		// 登録完了後、一覧表示へ遷移
-		//request.setAttribute("Message", "新規登録されました");
-		//request.getRequestDispatcher("list.jsp").forward(request, response);
+		if (result > 0) {
+			//確認画面に表示するためにMemberオブジェクトを作成
+			Member member = new Member();
+			member.setEmployeeId(employeeId);
+			member.setName(name);
+			member.setDepartment(department);
+			member.setHireDate(Date.valueOf(hireDate));//String 変換
+			member.setAddress(address);
+			member.setEmail(email);
+			member.setPhone(phone);
+
+			request.setAttribute("member", member);
+			request.setAttribute("actionType", "new");
+			request.getRequestDispatcher("confirm.jsp").forward(request, response);
+		} else {
+			request.setAttribute("error", "登録に失敗しました");
+			
+			request.getRequestDispatcher("new.jsp").forward(request, response);
+		}
 	}
 }

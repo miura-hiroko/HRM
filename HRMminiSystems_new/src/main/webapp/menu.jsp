@@ -7,6 +7,11 @@
 <head>
 <meta charset="UTF-8">
 <title>メニュー画面</title>
+<style>
+    table { border-collapse: collapse; width: 50%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+</style>
 </head>
 <body>
 	<%
@@ -31,7 +36,8 @@
 	<form action="${pageContext.request.contextPath}/ListServlet"
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">
-		<button>一覧表示</button>
+		<button>社員一覧</button>
+		<input type="date" name="date">全件一覧/日付指定在職者一覧
 	</form>
 	
 	<form action="${pageContext.request.contextPath}/JoinerListServlet"
@@ -49,8 +55,7 @@
 	<form action="${pageContext.request.contextPath}/ActiveListServlet"
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">
-		<button>在職者一覧</button>
-		<input type="date" name="date">:指定日日付時点で在職
+		<button>在職者一覧</button>：入社日順（降順）
 	</form>
 	<%
 	if ("admin".equals(role)) {

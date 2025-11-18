@@ -19,8 +19,10 @@ public class EditServlet extends HttpServlet {
 			throws ServletException, IOException {
 
 		request.setCharacterEncoding("UTF-8");
+		
 		String action = request.getParameter("action");
 		String role = (String) request.getSession().getAttribute("role");
+		
 		//管理者かどうか
 		if (!"admin".equals(role)) {
 			response.sendRedirect("menu.jsp");
@@ -59,9 +61,8 @@ public class EditServlet extends HttpServlet {
 			String selectedId= request.getParameter("selectedId");
 			int id = Integer.parseInt(selectedId);
 			System.out.println("選択されたID: " + id);
-
 			MemberDAO dao = new MemberDAO();
-			Member member = (Member) dao.findById(id);
+			Member member = dao.findById(id);
 			request.setAttribute("member", member);
 			request.getRequestDispatcher("edit.jsp").forward(request, response);
 		}
@@ -79,21 +80,26 @@ public class EditServlet extends HttpServlet {
 	//更新
 	private void handleUpdate(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+		
 		int id = Integer.parseInt(request.getParameter("id"));
 		String name = request.getParameter("name");
 		String department = request.getParameter("department");
 		String address = request.getParameter("address");
-
+		String email= request.getParameter("email");
+		String phone= request.getParameter("phone");
+		
+		
 		MemberDAO dao = new MemberDAO();
-		dao.updateMember(id, name, department, address);
+		dao.updateMember(id, name, department, address,email,phone);
 		
 		Member updatedMember = dao.findById(id); // 更新後の情報を再取得
 	    request.setAttribute("member", updatedMember);
 	    request.setAttribute("updateMessage", "更新が完了しました！");
+	    //request.setAttribute("actionType", "update");
 	    request.getRequestDispatcher("edit.jsp").forward(request, response);
+	    //request.getRequestDispatcher("confirm.jsp").forward(request, response);
 	}
-
-
+	
 	//退職処理
 	private void handleRetire(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -105,9 +111,12 @@ public class EditServlet extends HttpServlet {
 		
 		request.setAttribute("retireMessage", "退職日が登録されました");
 		Member updatedMember = dao.findById(id);
-		request.setAttribute("member",updatedMember ); // 退職後の状態を再取得して表示
+		request.setAttribute("member",updatedMember); // 退職後の状態を再取得して表示
+		//request.setAttribute("actionType", "retire");
+		
 		request.getRequestDispatcher("edit.jsp").forward(request, response);
 	}
+	
 	//退職 表示用
 	private void handleRetireForm(HttpServletRequest request, HttpServletResponse response)
 	        throws ServletException, IOException {
