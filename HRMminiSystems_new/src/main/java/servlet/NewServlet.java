@@ -47,8 +47,10 @@ public class NewServlet extends HttpServlet {
 			member.setPhone(phone);
 
 			request.setAttribute("member", member);
-			request.setAttribute("actionType", "new");
-			request.getRequestDispatcher("confirm.jsp").forward(request, response);
+			//request.setAttribute("actionType", "new");
+			request.setAttribute("message", "登録が完了しました");
+			request.getRequestDispatcher("newresult.jsp").forward(request, response);
+			
 		} else {
 			request.setAttribute("error", "登録に失敗しました");
 			

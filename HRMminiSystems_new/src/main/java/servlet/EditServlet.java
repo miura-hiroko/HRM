@@ -39,13 +39,18 @@ public class EditServlet extends HttpServlet {
 		case "update": //更新
 			handleUpdate(request, response);
 			break;
-		case "retire": //退職
-			handleRetire(request, response);
+		case "retireConfirm":
+			handleRetireConfirm(request, response);
 			break;
-		case "retireForm"://退職表示用？
-		    handleRetireForm(request, response);
-		    break;
-
+		case "retireCommit":
+			handleRetireCommit(request, response);
+			break;
+		case "updateConfirm":
+			handleUpdateConfirm(request, response);
+			break;
+		case "updateCommit":
+			handleUpdateCommit(request, response);
+			break;
 		case "new": //新規登録フォームへ遷移
 			handleNew(request, response);
 			break;
@@ -53,20 +58,38 @@ public class EditServlet extends HttpServlet {
 			response.sendRedirect("menu.jsp");
 		}
 	}
-	
-	
-	//選択
+
+	// 検索結果選択 or 戻る対応
 		private void handleSelect(HttpServletRequest request, HttpServletResponse response)
 				throws ServletException, IOException {
 			String selectedId= request.getParameter("selectedId");
 			int id = Integer.parseInt(selectedId);
-			System.out.println("選択されたID: " + id);
 			MemberDAO dao = new MemberDAO();
 			Member member = dao.findById(id);
+			
+			//hiddenで渡された値があれば上書き（確認画面から戻る場合）
+
+			String name = request.getParameter("name");
+			String department = request.getParameter("department");
+			String address = request.getParameter("address");
+			String email = request.getParameter("email");
+			String phone = request.getParameter("phone");
+			String retireDate = request.getParameter("retire_date");
+
+
+			if (name != null && !name.isEmpty()) member.setName(name);
+			if (department != null && !department.isEmpty()) member.setDepartment(department);
+			if (address != null && !address.isEmpty()) member.setAddress(address);
+			if (email != null && !email.isEmpty()) member.setEmail(email);
+			if (phone != null && !phone.isEmpty()) member.setPhone(phone);
+			
 			request.setAttribute("member", member);
+			request.setAttribute("retireDate", retireDate); // edit.jspで退職日を再表示
+			
 			request.getRequestDispatcher("edit.jsp").forward(request, response);
 		}
-	//検索　
+		
+	//検索処理
 		private void handleSearch(HttpServletRequest request, HttpServletResponse response)
 				throws ServletException, IOException {
 			String keyword = request.getParameter("keyword");//フォームから取得
@@ -77,7 +100,8 @@ public class EditServlet extends HttpServlet {
 			request.getRequestDispatcher("edit.jsp").forward(request, response);
 			
 		}
-	//更新
+		
+	//更新処理
 	private void handleUpdate(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		
@@ -87,8 +111,7 @@ public class EditServlet extends HttpServlet {
 		String address = request.getParameter("address");
 		String email= request.getParameter("email");
 		String phone= request.getParameter("phone");
-		
-		
+	
 		MemberDAO dao = new MemberDAO();
 		dao.updateMember(id, name, department, address,email,phone);
 		
@@ -101,7 +124,7 @@ public class EditServlet extends HttpServlet {
 	}
 	
 	//退職処理
-	private void handleRetire(HttpServletRequest request, HttpServletResponse response)
+	/*private void handleRetire(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		int id = Integer.parseInt(request.getParameter("id"));
 		String retireDate = request.getParameter("retire_date");
@@ -125,10 +148,109 @@ public class EditServlet extends HttpServlet {
 	    Member member = dao.findById(id);
 	    request.setAttribute("member", member);
 	    request.getRequestDispatcher("retire.jsp").forward(request, response);
+	}*/
+
+
+	// 退職処理確認画面表示
+	private void handleRetireConfirm(HttpServletRequest request, HttpServletResponse response)
+	        throws ServletException, IOException {
+	    int id = Integer.parseInt(request.getParameter("id"));
+	    String name = request.getParameter("name");
+	    String department = request.getParameter("department");
+	    String address = request.getParameter("address");
+	    String email = request.getParameter("email");
+	    String phone = request.getParameter("phone");
+	    String retireDate = request.getParameter("retire_date");
+	    // Memberオブジェクトを作成して確認画面に渡す
+	    Member member = new Member();
+	    member.setId(id);
+	    member.setName(name);
+	    member.setDepartment(department);
+	    member.setAddress(address);
+	    member.setEmail(email);
+	    member.setPhone(phone);
+
+	    //MemberDAO dao = new MemberDAO();
+	    //Member member = dao.findById(id);
+
+	    request.setAttribute("member", member);
+	    request.setAttribute("retireDate", retireDate);
+	    request.getRequestDispatcher("retireConfirm.jsp").forward(request, response);
 	}
 
-	
-	// 入社社員新規登録画面へ
+	// DB登録＆完了画面
+	private void handleRetireCommit(HttpServletRequest request, HttpServletResponse response)
+	        throws ServletException, IOException {
+	    int id = Integer.parseInt(request.getParameter("id"));
+	    String name = request.getParameter("name");
+	    String department = request.getParameter("department");
+	    String address = request.getParameter("address");
+	    String email = request.getParameter("email");
+	    String phone = request.getParameter("phone");
+	    String retireDate = request.getParameter("retire_date");
+	    
+	    //退職日チェック
+	    if (retireDate == null || retireDate.isEmpty()) {
+	    	request.setAttribute("errorMessage", "退職日が入力されていません");
+	    //入力内容を保持 edit.jspにもどす
+
+	    Member member = new Member();
+	    member.setId(id);
+	    member.setName(name);
+	    member.setDepartment(department);
+	    member.setAddress(address);
+	    member.setEmail(email);
+	    member.setPhone(phone);
+	    request.setAttribute("member", member);
+	    request.setAttribute("retireDate", retireDate);
+
+        request.getRequestDispatcher("edit.jsp").forward(request, response);
+	    return;
+	    }
+	    
+	    //DB更新処理
+	    MemberDAO dao = new MemberDAO();
+	    dao.updateMember(id, name, department, address, email, phone);
+	    dao.retireMember(id, retireDate);
+
+	    //最新情報を取得
+	    Member member = dao.findById(id);
+	    
+	    //JSPに渡す　完了画面へ
+	    request.setAttribute("member", member);
+	    request.setAttribute("retireMessage", "退職処理が完了しました");
+
+	    request.getRequestDispatcher("retired.jsp").forward(request, response);
+	}
+
+		// 編集処理 確認画面表示
+		private void handleUpdateConfirm(HttpServletRequest request, HttpServletResponse response)
+		        throws ServletException, IOException {
+		    int id = Integer.parseInt(request.getParameter("id"));
+		    String name = request.getParameter("name");
+		    String department = request.getParameter("department");
+		    String address = request.getParameter("address");
+		    String email = request.getParameter("email");
+		    String phone = request.getParameter("phone");
+		    String retireDate = request.getParameter("retire_date");
+		    // Memberオブジェクトを作成して確認画面に渡す
+		    Member member = new Member();
+		    member.setId(id);
+		    member.setName(name);
+		    member.setDepartment(department);
+		    member.setAddress(address);
+		    member.setEmail(email);
+		    member.setPhone(phone);
+
+		    //MemberDAO dao = new MemberDAO();
+		    //Member member = dao.findById(id);
+
+		    request.setAttribute("member", member);
+		    request.setAttribute("retireDate", retireDate);
+		    request.getRequestDispatcher("updateConfirm.jsp").forward(request, response);
+		}
+
+	// 新規登録画面へ
 	private void handleNew(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		response.sendRedirect("new.jsp");

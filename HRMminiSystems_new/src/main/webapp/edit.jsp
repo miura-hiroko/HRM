@@ -6,23 +6,11 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>変更画面：管理者</title>
+<title>編集・更新　画面：管理者</title>
 <style>
-table {
-	border-collapse: collapse;
-	width: 80%;
-	margin-top: 20px;
-}
-
-th, td {
-	border: 1px solid #ccc;
-	padding: 8px;
-	text-align: left;
-}
-
-th {
-	background-color: #f2f2f2;
-}
+table { border-collapse: collapse; width: 50%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
 </style>
 </head>
 <body>
@@ -33,16 +21,14 @@ th {
 		return;
 	}
 	%>
-
-	<h2>社員情報の管理</h2>
-
+	<h1>社員情報の管理</h1>
+	
 	<h3>新入社員 登録</h3>
 	<form action="EditServlet?action=new" method="post">
 		<button>新規登録</button>
 	</form>
 
-
-	<h3>登録内容の編集</h3>
+	<h3>社員検索</h3>
 	<%
 	Member member = (Member) request.getAttribute("member");
 	List<Member> memberList = (List<Member>) request.getAttribute("memberList");
@@ -95,6 +81,7 @@ th {
 		</table>
 		<input type="submit" value="選択して編集">
 	</form>
+	
 	<%
 	}
 	%>
@@ -102,21 +89,16 @@ th {
 	if (request.getAttribute("member") != null) {
 		Member m = (Member) request.getAttribute("member");
 	%>
+	
 	<!-- 編集フォーム -->
-
-	<h3>編集</h3>
+	<h3>登録内容の編集</h3>
 	<form action="EditServlet?action=update" method="post">
-		<input type="hidden" name="id" value="<%=m.getId()%>"> 名前：<input
-			type="text" name="name"
-			value="<%=m.getName() != null ? m.getName() : ""%>"><br>
-		部署：<input type="text" name="department"
-			value="<%=m.getDepartment() != null ? m.getDepartment() : ""%>"><br>
-		住所：<input type="text" name="address"
-			value="<%=m.getAddress() != null ? m.getAddress() : ""%>"><br>
-		メール：<input type="text" name="email"
-			value="<%=m.getEmail() != null ? m.getEmail() : ""%>"><br>
-		電話：<input type="text" name="phone"
-			value="<%=m.getPhone() != null ? m.getPhone() : ""%>"><br>
+		<input type="hidden" name="id" value="<%=m.getId()%>"> 
+		名前：<input type="text" name="name" value="<%=m.getName() != null ? m.getName() : ""%>"><br>
+		部署：<input type="text" name="department" value="<%=m.getDepartment() != null ? m.getDepartment() : "" %>"><br>
+		住所：<input type="text" name="address" value="<%=m.getAddress() != null ? m.getAddress() : ""%>"><br>
+		メール：<input type="text" name="email" value="<%=m.getEmail() != null ? m.getEmail() : ""%>"><br>
+		電話：<input type="text" name="phone" value="<%=m.getPhone() != null ? m.getPhone() : ""%>"><br>
 		<input type="submit" value="更新">
 	</form>
 
@@ -127,33 +109,32 @@ th {
 	<%
 	}
 	%>
+	
 	<%--退職フォーム--%>
-	<h3>退職処理</h3>
-	<!-- エラーメッセージ表示 -->
-	<%
-	if (request.getAttribute("errorMessage") != null) {
-	%>
-	<p style="color: red;"><%=request.getAttribute("errorMessage")%></p>
-	<%
-	}
-	%>
-
-	<form action="EditServlet?action=retire" method="post">
-		<input type="hidden" name="id" value="<%=m.getId()%>"> 退職日：<input
-			type="date" name="retire_date"><br> <input type="submit"
-			value="退職処理">
-	</form>
+	<h3>退職処理：退職日の登録</h3>
+<%
+    
+    String retireDate = (String) request.getAttribute("retireDate");
+%>
+	<form action="EditServlet?action=retireConfirm" method="post">
+		<input type="hidden" name="id" value="<%=m.getId()%>"> 
+		
+	名前：<input type="text" name="name" value="<%=m.getName()%>"><br>
+    部署：<input type="text" name="department" value="<%=m.getDepartment()%>"><br>
+    住所：<input type="text" name="address" value="<%=m.getAddress()%>"><br>
+    メール：<input type="text" name="email" value="<%=m.getEmail()%>"><br>
+    電話：<input type="text" name="phone" value="<%=m.getPhone()%>"><br>
+    退職日：<input type="date" name="retire_date" value="<%=retireDate != null ? retireDate : ""%>" required><br>
+    <input type="submit" value="確認">
+</form>
 	<%--退職メッセージ表示--%>
 	<%
 	if (request.getAttribute("retireMessage") != null) {
 	%>
-	<p style="color: green;"><%=request.getAttribute("retireMessage")%></p>
-	<%
-	}
-	%>
-	<%
-	}
-	%>
+	<p style="color: green;">
+	<%=request.getAttribute("retireMessage")%></p>
+	<%}%>
+	<%}%>
 
 	<%-- メニューに戻る --%>
 	<form action="${pageContext.request.contextPath}/menu.jsp"

@@ -16,7 +16,7 @@ public class MemberDAO {
 	public MemberDAO() {
 	}
 
-	// ① 社員検索 
+	//キーワード検索（ID または　名前）社員検索 
 	public List<Member> findListByKeyword(String keyword) {
 		List<Member> list=new ArrayList<>();
 		//CAST データ型変換　CONCAT文字列を足し合わせて 一意のキーとして使える 新しい文字列を作る
@@ -34,14 +34,15 @@ public class MemberDAO {
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		} catch (SQLException e) {
-
+			e.printStackTrace();
 		}
 		return list;
 	
 	}
-	// ② 社員情報の更新（名前・部署・住所など）
+	
+	// 社員情報の更新（名前・部署・住所など）
 	public void updateMember(int id, String name, String department, String address,String email,String phone) {
-		String sql = "UPDATE members SET name = ?, department = ?, address = ? ,email = ?, phone = ?, WHERE id = ?";
+		String sql = "UPDATE members SET name = ?, department = ?, address = ? ,email = ?, phone = ? WHERE id = ?";
 
 		try (Connection conn = ConnectionProvider.getConnection();
 				PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -59,13 +60,17 @@ public class MemberDAO {
 		}
 	}
 
-	// ③ 退社処理（退職日を更新）
+	// 退社日登録
 	public void retireMember(int id, String retireDate) {
-		String sql = "UPDATE members SET retire_date = ? WHERE id = ?";
 
+		String sql = "UPDATE members SET retire_date = ? WHERE id = ?";
+		
+		//String retireDateStr = request.getParameter("retire_date");
+		//Date retireDate = Date.valueOf(retireDateStr); // DB登録用
+		
 		try (Connection conn = ConnectionProvider.getConnection();
 				PreparedStatement pstmt = conn.prepareStatement(sql)) {
-			pstmt.setString(1, retireDate); // retireDateは "YYYY-MM-DD" 形式
+			pstmt.setDate(1, Date.valueOf(retireDate)); // yyyy-MM-dd形式をDateに変換
 			pstmt.setInt(2, id);
 			pstmt.executeUpdate();
 		} catch (ClassNotFoundException e) {
@@ -75,7 +80,7 @@ public class MemberDAO {
 		}
 	}
 
-	//④ 一覧表示 list<member>をかえす
+	//　一覧表示 list<member>をかえす
 	public List<Member> findAll() {
 		List<Member> list = new ArrayList<>();
 		String sql = "SELECT * FROM members ORDER BY id";
@@ -218,7 +223,7 @@ public class MemberDAO {
 	}
 
 	
-	//⑤新規登録
+	//新規登録
 	public int insertMember(int employeeId, String name, String department, String hireDate,
 			String address, String email, String phone) throws SQLException {
 		String sql = "INSERT INTO members (employee_id, name, department, hire_date, address, email, phone) " +
@@ -230,20 +235,18 @@ public class MemberDAO {
 			pstmt.setInt(1, employeeId);
 			pstmt.setString(2, name);
 			pstmt.setString(3, department);
-			pstmt.setString(4, hireDate);
+			pstmt.setDate(4,Date.valueOf(hireDate));//hire_dateもDATE型
 			pstmt.setString(5, address);
 			pstmt.setString(6, email);
 			pstmt.setString(7, phone);
 
 			return pstmt.executeUpdate();//成功なら１、失敗なら０
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-			return 0;//エラー時は０を返す
 		} catch (Exception e) {
 			e.printStackTrace();
 			return 0;//エラー時は０を返す
 		}
 	}
+	
 	 // 共通：ResultSetをMemberに変換
     private Member mapResultSetToMember(ResultSet rs) throws SQLException {
         Member m = new Member();
@@ -265,7 +268,7 @@ public class MemberDAO {
 
         try (Connection conn = ConnectionProvider.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-//文字列から　java.sql.Dateに変換
+        	//文字列から　java.sql.Dateに変換
         	Date sqlDate=Date.valueOf(date);
         	
         	//SQLに安全に
@@ -280,7 +283,7 @@ public class MemberDAO {
         }
         return list;
     }
-//日付指定して一覧だせる　　
+    //日付指定して一覧だせる　　
     public List<Member> findByDate(String date) {
         List<Member> list = new ArrayList<>();
         String sql = "SELECT * FROM members WHERE hire_date <= ? AND (retire_date IS NULL OR retire_date >= ?)";
@@ -334,7 +337,7 @@ public class MemberDAO {
         return list;
     }
 
-    //IDから一覧をだす
+    //IDから一覧をだす　社員情報取得
     public Member findById(int id) {
         Member m = null;
         try (Connection conn = ConnectionProvider.getConnection();
@@ -357,7 +360,6 @@ public class MemberDAO {
 			e.printStackTrace();
         } catch (SQLException e) {
             e.printStackTrace();
-        
 		}
         return m;
     }

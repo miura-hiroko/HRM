@@ -8,9 +8,7 @@
 <meta charset="UTF-8">
 <title>メニュー画面</title>
 <style>
-    table { border-collapse: collapse; width: 50%; margin-top: 20px; }
-    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-    th { background-color: #f2f2f2; }
+    body { font-family: Arial, sans-serif; margin: 20px; }
 </style>
 </head>
 <body>
@@ -37,26 +35,22 @@
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">
 		<button>社員一覧</button>
-		<input type="date" name="date">全件一覧/日付指定在職者一覧
+		<input type="date" name="date">指定なし：全件　日付指定あり：在職者一覧
 	</form>
 	
 	<form action="${pageContext.request.contextPath}/JoinerListServlet"
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">
 		<button>新入社員一覧</button>
-		<input type="date" name="date">：指定日付以降表示
+		<input type="date" name="date">：日付指定以降に入社される方の一覧
 	</form>
 	<form action="${pageContext.request.contextPath}/RetiredListServlet"
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">
 		<button>退職者一覧</button>
-		 <input type="date" name="date">：指定日付以降表示
+		 <input type="date" name="date">：指定日以降に退職する方の一覧
 	</form>
-	<form action="${pageContext.request.contextPath}/ActiveListServlet"
-		method="get">
-		<input type="hidden" name="message" value="ログイン成功">
-		<button>在職者一覧</button>：入社日順（降順）
-	</form>
+	
 	<%
 	if ("admin".equals(role)) {
 	%>

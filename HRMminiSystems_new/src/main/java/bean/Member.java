@@ -13,6 +13,7 @@ public class Member {
 		  private String address;
 		  private String email;
 		  private String phone;
+
 	//コンストラクタ
 		  public Member() {}
 		  public Member(int id, String name, String department, String address) {
