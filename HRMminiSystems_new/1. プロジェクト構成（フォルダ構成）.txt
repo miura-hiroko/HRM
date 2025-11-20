@@ -1,0 +1,108 @@
+1. プロジェクト構成（フォルダ構成）
+EmployeeManagementSystem/
+├── src/
+│   ├── bean/
+│   │   └── Member.java          // 社員情報のBean
+│   ├── dao/
+│   │   └── MemberDAO.java       // DBアクセス（検索・更新・退職・新規登録）
+│   ├── servlet/
+│   │   └── EditServlet.java     // 編集・退職処理・確認画面制御
+│   ├── util/
+│   │   └── ConnectionProvider.java // DB接続管理（JDBC）
+│
+├── WebContent/
+│   ├── edit.jsp                 // 編集画面（検索結果選択後）
+│   ├── confirm.jsp              // 退職処理確認画面
+│   ├── menu.jsp                 // メニュー画面
+│   ├── new.jsp                  // 新規登録画面
+│   ├── common.css               // 共通スタイル
+│
+├── WEB-INF/
+│   ├── web.xml                  // サーブレット設定（アノテーション利用なら省略可）
+│
+└── lib/
+    └── mysql-connector-j.jar    // JDBCドライバ
+
+
+✅ 2. 各ファイルの役割
+
+
+bean/Member.java
+社員情報を保持するJavaBean（getter/setter、フィールド：id, name, department, hireDate, retireDate, address, email, phone）。
+
+
+dao/MemberDAO.java
+DB操作を担当（検索、更新、退職日登録、新規登録）。
+→ SQLはPreparedStatementで安全に実装。
+
+
+servlet/EditServlet.java
+画面遷移と業務ロジックを制御。
+
+search → 検索結果表示
+select → 編集画面表示（戻る対応）
+retireConfirm → 確認画面表示
+retireCommit → DB登録＆完了メッセージ表示
+
+
+
+util/ConnectionProvider.java
+DB接続を共通化（JDBC URL、ユーザー、パスワード管理）。
+
+
+JSPファイル
+
+edit.jsp：編集フォーム＋退職日入力＋確認ボタン
+confirm.jsp：入力内容確認＋確定・戻るボタン
+menu.jsp：メインメニュー
+new.jsp：新規登録フォーム
+
+
+
+
+✅ 3. 全体フロー図（退職処理）
+[edit.jsp] --(確認ボタン)--> [EditServlet?action=retireConfirm]
+      ↓
+[confirm.jsp] --(確定ボタン)--> [EditServlet?action=retireCommit] --> DB更新 --> [edit.jsp 完了メッセージ]
+      ↓
+[confirm.jsp] --(戻るボタン)--> [EditServlet?action=select] --> [edit.jsp 入力保持]
+
+
+✅ 4. ベストプラクティス
+JSP
+
+JSTL & ELを活用（<c:out>や${member.name}）でスクリプトレット削減。
+入力フォームには required 属性を付与。
+エラーメッセージや完了メッセージは条件分岐で表示。
+
+Servlet
+
+request.setCharacterEncoding("UTF-8") を必ず設定。
+アクションごとにメソッド分割（SRP）。
+「戻る」対応は hiddenで値を渡し、handleSelectで再セット。
+
+DAO
+
+SQLはPreparedStatementでSQLインジェクション対策。
+日付は Date.valueOf() で変換。
+DB接続は try-with-resources で自動クローズ。
+
+DB
+
+email と phone は UNIQUE制約あり → バリデーション必須。
+retire_date は NULL許容 → 現役社員判定に利用。
+
+
+✅ 5. 推奨技術
+
+JSTL（<c:forEach>で検索結果表示）
+Bootstrap（UI改善）
+ログ出力（java.util.logging or SLF4J）
+CSRF対策（確認画面でトークン利用）
+
+
+💡 次のステップ
+このガイドに沿って、完成版のコードパッケージ（Servlet + JSP + DAO + Bean）を一括で提示できます。
+さらに、JSTL対応版 JSP と Bootstrapで見やすいUI のサンプルも追加可能です。
+👉 「完成版コード＋JSTL対応＋Bootstrap対応」まとめますか？
+BizChat ついてフィードバックするJSTL対応版を見せてBootstrap対応例を教えてファイルをここにドロップ

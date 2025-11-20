@@ -232,7 +232,7 @@ public class EditServlet extends HttpServlet {
 		    String address = request.getParameter("address");
 		    String email = request.getParameter("email");
 		    String phone = request.getParameter("phone");
-		    String retireDate = request.getParameter("retire_date");
+		    //String retireDate = request.getParameter("retire_date");
 		    // Memberオブジェクトを作成して確認画面に渡す
 		    Member member = new Member();
 		    member.setId(id);
@@ -246,8 +246,31 @@ public class EditServlet extends HttpServlet {
 		    //Member member = dao.findById(id);
 
 		    request.setAttribute("member", member);
-		    request.setAttribute("retireDate", retireDate);
 		    request.getRequestDispatcher("updateConfirm.jsp").forward(request, response);
+		}
+		// 編集　DB登録＆完了画面
+		private void handleUpdateCommit(HttpServletRequest request, HttpServletResponse response)
+		        throws ServletException, IOException {
+		    int id = Integer.parseInt(request.getParameter("id"));
+		    String name = request.getParameter("name");
+		    String department = request.getParameter("department");
+		    String address = request.getParameter("address");
+		    String email = request.getParameter("email");
+		    String phone = request.getParameter("phone");
+		    //String retireDate = request.getParameter("retire_date");
+		    
+		    //DB更新処理
+		    MemberDAO dao = new MemberDAO();
+		    dao.updateMember(id, name, department, address, email, phone);
+		   
+		    //最新情報を取得
+		    Member member = dao.findById(id);
+		    
+		    //JSPに渡す　完了画面へ
+		    request.setAttribute("member", member);
+		    request.setAttribute("updateMessage", "更新処理が完了しました");
+
+		    request.getRequestDispatcher("updated.jsp").forward(request, response);
 		}
 
 	// 新規登録画面へ

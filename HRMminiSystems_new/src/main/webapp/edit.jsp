@@ -7,9 +7,14 @@
 <head>
 <meta charset="UTF-8">
 <title>編集・更新　画面：管理者</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 <style>
-table { border-collapse: collapse; width: 50%; margin-top: 20px; }
-    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .success { color: green; font-weight: bold; font-size: 18px; }
+    .nav-buttons { margin-top: 20px; }
+    .nav-buttons form { display: inline-block; margin-right: 10px; }
+    table { border-collapse: collapse; width: 60%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding:5px; text-align: left; }
     th { background-color: #f2f2f2; }
 </style>
 </head>
@@ -23,7 +28,7 @@ table { border-collapse: collapse; width: 50%; margin-top: 20px; }
 	%>
 	<h1>社員情報の管理</h1>
 	
-	<h3>新入社員 登録</h3>
+	<h3>新規登録・入社予定日の登録</h3>
 	<form action="EditServlet?action=new" method="post">
 		<button>新規登録</button>
 	</form>
@@ -91,8 +96,8 @@ table { border-collapse: collapse; width: 50%; margin-top: 20px; }
 	%>
 	
 	<!-- 編集フォーム -->
-	<h3>登録内容の編集</h3>
-	<form action="EditServlet?action=update" method="post">
+	<h3>社員情報の編集</h3>
+	<form action="EditServlet?action=updateConfirm" method="post">
 		<input type="hidden" name="id" value="<%=m.getId()%>"> 
 		名前：<input type="text" name="name" value="<%=m.getName() != null ? m.getName() : ""%>"><br>
 		部署：<input type="text" name="department" value="<%=m.getDepartment() != null ? m.getDepartment() : "" %>"><br>
@@ -119,11 +124,11 @@ table { border-collapse: collapse; width: 50%; margin-top: 20px; }
 	<form action="EditServlet?action=retireConfirm" method="post">
 		<input type="hidden" name="id" value="<%=m.getId()%>"> 
 		
-	名前：<input type="text" name="name" value="<%=m.getName()%>"><br>
-    部署：<input type="text" name="department" value="<%=m.getDepartment()%>"><br>
-    住所：<input type="text" name="address" value="<%=m.getAddress()%>"><br>
-    メール：<input type="text" name="email" value="<%=m.getEmail()%>"><br>
-    電話：<input type="text" name="phone" value="<%=m.getPhone()%>"><br>
+	名前：<input type="text" name="name" value="<%=m.getName()%>"readonly><br>
+    部署：<input type="text" name="department" value="<%=m.getDepartment()%>"readonly><br>
+    住所：<input type="text" name="address" value="<%=m.getAddress()%>"readonly><br>
+    メール：<input type="text" name="email" value="<%=m.getEmail()%>"readonly><br>
+    電話：<input type="text" name="phone" value="<%=m.getPhone()%>"readonly><br>
     退職日：<input type="date" name="retire_date" value="<%=retireDate != null ? retireDate : ""%>" required><br>
     <input type="submit" value="確認">
 </form>
