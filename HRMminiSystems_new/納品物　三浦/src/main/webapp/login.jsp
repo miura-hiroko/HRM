@@ -5,6 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <title>ログイン画面</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
@@ -14,8 +15,10 @@
 <% } %>
 
 <form action="${pageContext.request.contextPath}/LoginServlet" method="post">
-  ユーザー名：<input type="text" name="username"><br>
-  パスワード：<input type="password" name="password"><br>
-  <input type="submit" value="ログイン">
+<label for = username>ユーザー名</label>
+<input type="text" name="username"><br>
+<label for = password>パスワード</label>
+<input type="password" name="password"><br>
+ <input type="submit" value="ログイン">
 </body>
 </html>

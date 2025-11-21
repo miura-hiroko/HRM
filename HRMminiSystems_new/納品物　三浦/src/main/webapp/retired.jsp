@@ -6,20 +6,11 @@
 <head>
 <meta charset="UTF-8">
 <title>退職処理完了画面</title>
-
-<style>
-    body { font-family: Arial, sans-serif; margin: 20px; }
-    .success { color: green; font-weight: bold; font-size: 18px; }
-    .nav-buttons { margin-top: 20px; }
-    .nav-buttons form { display: inline-block; margin-right: 10px; }
-    table { border-collapse: collapse; width: 50%; margin-top: 20px; }
-    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-    th { background-color: #f2f2f2; }
-</style>
-
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-  <h2 class="success">退職処理が完了しました</h2>
+  <!-- メッセージ-->
+  <h2>退職処理が完了しました</h2>
 <%
     Member m = (Member) request.getAttribute("member");
 %>

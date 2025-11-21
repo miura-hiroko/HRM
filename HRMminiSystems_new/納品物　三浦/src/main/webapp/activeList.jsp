@@ -7,6 +7,7 @@
 <head>
 <meta charset="UTF-8">
 <title>在職者一覧</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 <% if (request.getAttribute("message") != null) { %>

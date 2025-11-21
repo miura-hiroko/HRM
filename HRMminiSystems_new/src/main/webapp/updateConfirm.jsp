@@ -6,6 +6,7 @@
 <head>
 <meta charset="UTF-8">
 <title>編集内容確認</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 

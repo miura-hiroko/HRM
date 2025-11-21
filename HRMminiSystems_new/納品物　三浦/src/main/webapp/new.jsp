@@ -6,11 +6,8 @@
 <head>
 <meta charset="UTF-8">
 <title>新規登録画面</title>
-<style>
-    table { border-collapse: collapse; width: 50%; margin-top: 20px; }
-    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-    th { background-color: #f2f2f2; }
-</style>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+
 </head>
 <body>
 
@@ -19,8 +16,7 @@
 
 		社員番号：<input type="text" name="employee_id" minlength="6" required><br>
 		名前：<input type="text" name="name"><br> 
-		部署：<select
-			name="department" required>
+		部署：<select name="department" required>
 			<option value="">選択してください</option>
 			<option value="人事">人事</option>
 			<option value="営業">営業</option>

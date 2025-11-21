@@ -32,13 +32,12 @@
 	String role = (String) session.getAttribute("role");
 	if (role != null) {
 	%>
-	<form action="${pageContext.request.contextPath}/ListServlet"
-		method="get">
+	<form action="${pageContext.request.contextPath}/ListServlet" method="get">
 		<input type="hidden" name="message" value="ログイン成功">
 		<button>社員一覧</button>
-		<input type="date" name="date">指定なし：全件　日付指定あり：在職者一覧
-	</form>
-	
+		<input type="date" name="date">:指定なし：全件,  日付指定あり：在職者一覧
+	</form> 
+	    
 	<form action="${pageContext.request.contextPath}/JoinerListServlet"
 		method="get">
 		<input type="hidden" name="message" value="ログイン成功">

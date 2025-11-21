@@ -8,15 +8,6 @@
 <meta charset="UTF-8">
 <title>編集・更新　画面：管理者</title>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-<style>
-    body { font-family: Arial, sans-serif; margin: 20px; }
-    .success { color: green; font-weight: bold; font-size: 18px; }
-    .nav-buttons { margin-top: 20px; }
-    .nav-buttons form { display: inline-block; margin-right: 10px; }
-    table { border-collapse: collapse; width: 60%; margin-top: 20px; }
-    th, td { border: 1px solid #ccc; padding:5px; text-align: left; }
-    th { background-color: #f2f2f2; }
-</style>
 </head>
 <body>
 	<%
