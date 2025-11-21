@@ -17,7 +17,7 @@
 <table>
  <tr><th>ID</th><td><%= member.getId() %></td></tr>
     <tr><th>名前</th><td><%= member.getName() %></td></tr>
-    <tr><th>部署</th><td><%= member.getDepartment() %></td></tr>
+    <tr><th>部所</th><td><%= member.getDepartment() %></td></tr>
     <tr><th>住所</th><td><%= member.getAddress() %></td></tr>
     <tr><th>メール</th><td><%= member.getEmail() %></td></tr>
     <tr><th>電話</th><td><%= member.getPhone() %></td></tr>
